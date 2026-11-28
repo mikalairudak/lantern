@@ -521,11 +521,12 @@ test(`"Back to the plan" moves the focus once under reduced motion, to a slider 
 
 /**
  * How soon after the press, under reduced motion, the slider "Back to the plan" focused stands
- * in the window: once it and the page have stood still four frames, about 90 ms on a laptop and
- * up to about 160 ms beside other tests, well inside the half second the press waits for a
- * glide. A page made slower takes as many times longer.
+ * in the window: once it and the page have stood still four frames, about 90 ms on a laptop,
+ * up to about 160 ms beside other tests, and up to about 290 ms on CI's machines. A wait for a
+ * glide, as with motion on, takes over 500 ms, so the bound still tells the two apart. A page
+ * made slower takes as many times longer.
  */
-const REDUCED_IN_VIEW_MS = 200;
+const REDUCED_IN_VIEW_MS = 400;
 /** How long Enter is held on "Back to the plan", past a keyboard's repeat delay. */
 const ENTER_HELD_MS = 600;
 /** When a held key starts to repeat, and how often it repeats after that, as a keyboard does. */
