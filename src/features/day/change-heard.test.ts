@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   changeLineOf,
   useChangeHeard,
@@ -7,6 +7,8 @@ import {
   type DayChange,
   type ShownPlace,
 } from "./change-heard";
+import { NOTICE_HEARD_MS } from "./notice-status";
+import { SAID_AGAIN_PAUSE_MS } from "./said-again";
 
 const PLACES: readonly ShownPlace[] = [
   { id: "coffee-hirosaka", name: "Coffee near Hirosaka" },
@@ -122,7 +124,7 @@ describe("useChangeHeard", () => {
     return hearing;
   }
 
-  it("empties at the act, then says it from the day as it stands a frame later", async () => {
+  it("empties at the act, then says it from the day as it stands once the status has stood empty", async () => {
     await hearSwap();
   });
 
@@ -131,6 +133,23 @@ describe("useChangeHeard", () => {
 
     rerender({ after: dayAfter(null) });
     expect(result.current.line).toBe(SWAP_LINE);
+  });
+
+  it("holds the line its whole time from when it is written, not from the act", () => {
+    vi.useFakeTimers();
+    try {
+      const { result } = hearOn(dayAfter(CLAUSE));
+      act(() => result.current.hear(SWAP));
+      act(() => vi.advanceTimersByTime(SAID_AGAIN_PAUSE_MS));
+      expect(result.current.line).toBe(SWAP_LINE);
+
+      act(() => vi.advanceTimersByTime(NOTICE_HEARD_MS - 1));
+      expect(result.current.line).toBe(SWAP_LINE);
+      act(() => vi.advanceTimersByTime(1));
+      expect(result.current.line).toBe("");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("empties when the line is dropped, and says nothing more", async () => {
