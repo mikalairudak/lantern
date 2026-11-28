@@ -123,7 +123,7 @@ describe("ForkRow", () => {
     }
   });
 
-  it("says a failure as it comes once it has stood, and the words it is drawn with from its first frame", () => {
+  it("says a failure as it comes once it has stood, and one it is drawn with once it has stood too", () => {
     vi.useFakeTimers();
     try {
       const { rerender, unmount } = render(
@@ -134,9 +134,15 @@ describe("ForkRow", () => {
       expect(screen.getByRole("status").textContent).toBe("No more re-plans for now");
       unmount();
 
-      // Drawn again in the other view, the fork says what it said, not after a wait.
+      // Drawn with the failure, as a fork whose rows wait for their place first draws it then,
+      // the region stands empty before it says it.
       render(<ForkStatus view={forkViewAt(ELCHE, momentOf("failed: our limit"))} />);
-      expect(screen.getByRole("status").textContent).toBe("No more re-plans for now");
+      const status = screen.getByRole("status");
+      expect(status).toBeEmptyDOMElement();
+      act(() => vi.advanceTimersByTime(STATUS_STANDS_MS - 1));
+      expect(status).toBeEmptyDOMElement();
+      act(() => vi.advanceTimersByTime(1));
+      expect(status.textContent).toBe("No more re-plans for now");
     } finally {
       vi.useRealTimers();
     }

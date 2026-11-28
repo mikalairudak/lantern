@@ -6,7 +6,7 @@ import { ROME_REQUEST } from "../src/lib/days/written/city-days";
 import { writtenDayAt } from "../src/lib/days/written/days";
 import { candidatesOf, keyStepOf } from "../src/features/abacus/curve";
 import { NOTICE_HEARD_MS } from "../src/features/day/notice-status";
-import { SAID_AGAIN_PAUSE_MS } from "../src/features/day/said-again";
+import { ONE_CHANGE_AT_A_TIME } from "../src/features/day/day-stage-header";
 
 // These tests drive the chart: each page opens as for a visitor who chose it, since a day
 // opens on its plan otherwise.
@@ -340,6 +340,8 @@ test.describe("under reduced motion", () => {
   test("a swap made while a re-plan is written is not said once the re-plan fails", async ({
     page,
   }) => {
+    // The bench opened, a re-plan, a swap and a waiting word pressed, each waited on.
+    test.setTimeout(2 * DAY_TIMEOUT_MS);
     await page.addInitScript(logStatuses);
     await openLiveBench(page);
     // Held until the swap is made while the re-plan is written, then unavailable.
@@ -357,14 +359,19 @@ test.describe("under reduced motion", () => {
     const since = await page.evaluate(() => performance.now());
     const place = await swapByKey(page);
     // The swap's line is written once the status has stood empty after the act, while the
-    // re-plan's line stands.
-    await page.evaluate(
-      (pauseMs) =>
-        new Promise((resolve) =>
-          setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)), pauseMs),
-        ),
-      SAID_AGAIN_PAUSE_MS,
-    );
+    // re-plan's line stands. A waiting word pressed after it says so after the same pause,
+    // counted from later, so once that is said the swap's line has been written.
+    await page
+      .getByRole("heading", { level: 1 })
+      .getByRole("button")
+      .filter({ hasNotText: "early start" })
+      .first()
+      .click({ force: true });
+    await expect
+      .poll(async () =>
+        (await saidSince(page, since)).some(({ text }) => text === ONE_CHANGE_AT_A_TIME),
+      )
+      .toBe(true);
     release();
     await expect(workSaid(page, NOT_JUST_NOW)).toBeVisible({ timeout: DAY_TIMEOUT_MS });
     await waitForPageClock(page, since + NOTICE_HEARD_MS);

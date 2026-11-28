@@ -7,6 +7,7 @@ import { answerDayRequest } from "@/lib/stream/answer-day-request";
 import { dayText } from "@/lib/stream/simulate-day-stream";
 import { Day } from "./day";
 import { THE_DAY_IS_WRITTEN } from "./day-stage-header";
+import { STATUS_STANDS_MS } from "./notice-status";
 import { SHOW_WHOLE_DAY } from "./foot-line";
 import { SEEN_DAY_HEADER } from "@/lib/days/written/version";
 import { isSeen, markSeen, seenKeyAt, seenKeyOf } from "./seen-days";
@@ -195,6 +196,19 @@ describe("a written day seen here that the page did not give", () => {
       () => expect(screen.getAllByText(THE_DAY_IS_WRITTEN)).toHaveLength(1),
       DAY_TIMEOUT,
     );
+  });
+
+  it("says nothing of it once it lands whole, when it came before its wait was said", async () => {
+    markSeen(KEY);
+    // The route answers at once: no wait is said before the day comes whole.
+    render(<Day first={KANAZAWA_START_REQUEST} isAddressed />);
+
+    const chart = await screen.findByRole("group", { name: /The day's energy/ }, DAY_TIMEOUT);
+    await vi.waitFor(() => expect(chart).toHaveAttribute("aria-busy", "false"), DAY_TIMEOUT);
+    // Past the time the status drawn with the day stands empty before it could say so.
+    await new Promise((resolve) => setTimeout(resolve, STATUS_STANDS_MS * 2));
+    expect(screen.queryByText("Writing the day")).toBeNull();
+    expect(screen.queryByText(THE_DAY_IS_WRITTEN)).toBeNull();
   });
 
   it("is seen once played to its end, by the version its answer said", async () => {

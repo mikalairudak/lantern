@@ -247,6 +247,8 @@ interface DayStageProps {
    * whole from the route: read once, as the day mounts, so it says it is written once usable.
    */
   isWaitHeard?: boolean;
+  /** Told as the header's status says the day is being written (`DayStageHeader`). */
+  onWaitHeard?: () => void;
   /**
    * Taken from the start screen, which kept its place while the day's header streamed, so
    * the header is written in the order of its words (`DayStageHeader`).
@@ -432,6 +434,7 @@ export function DayStage({
   isAfterExit = false,
   isBehindStart = false,
   isWaitHeard = false,
+  onWaitHeard,
   isFromStart = false,
   isDrawnWhole = false,
   onPlayedThrough,
@@ -1593,6 +1596,7 @@ export function DayStage({
       isCityFocused={isChosen}
       isBehindStart={isBehindStart}
       isWaitHeard={isWaitHeard}
+      onWaitHeard={onWaitHeard}
       focusedWord={focusedWord}
       replan={replan}
       lockPresses={barLockPresses}

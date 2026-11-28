@@ -2,7 +2,6 @@ import { expect, test, type Locator, type Page, waitMs } from "./fixtures";
 import { logStatuses } from "./status-log";
 import { BROWSER_STORAGE } from "../src/lib/browser-storage";
 import { NOTICE_HEARD_MS } from "../src/features/day/notice-status";
-import { SAID_AGAIN_PAUSE_MS } from "../src/features/day/said-again";
 import type { StoredDay } from "../src/lib/days/stored-day";
 import { writtenVersionOf } from "../src/lib/days/written/version";
 import { writtenDayAt } from "../src/lib/days/written/days";
@@ -304,11 +303,8 @@ async function dragKnob(page: Page, slider: Locator, by: number): Promise<void> 
 const OTHER_STOP = KANAZAWA.stops.find((stop) => stop.startTime !== LIVELIER_STOP.startTime)!;
 /** Far enough along the scale to be a drag, and short of a lane, as a hand still dragging. */
 const HELD_DRAG_PX = 24;
-/**
- * Frames the page is given, after the status's pause, to say an act, which it writes once the
- * status has stood empty for `SAID_AGAIN_PAUSE_MS`.
- */
-const FRAMES_TO_SAY = 3;
+/** What the day's menu says of a copy of its link, as it went. */
+const COPY_SAID = /^The day's link (is copied|could not be copied)$/;
 
 test("Chart: a stop's arrow key while a drag of the curve is held changes nothing and says nothing", async ({
   page,
@@ -326,19 +322,21 @@ test("Chart: a stop's arrow key while a drag of the curve is held changes nothin
   await keyed.focus();
   const since = await page.evaluate(() => performance.now());
   await page.keyboard.press("ArrowRight");
-  await page.evaluate(
-    async ([frames, pauseMs]) => {
-      await new Promise((resolve) => setTimeout(resolve, pauseMs));
-      for (let frame = 0; frame < frames; frame += 1) {
-        await new Promise((resolve) => requestAnimationFrame(resolve));
-      }
-    },
-    [FRAMES_TO_SAY, SAID_AGAIN_PAUSE_MS] as const,
-  );
-  const said = await page.evaluate(
-    (since) => window.statusLog.filter(({ t, text }) => t >= since && text !== ""),
-    since,
-  );
+  // An act's line is written once the status has stood empty after it. A copy of the day's link
+  // made after the key says how it went after the same pause, counted from later, so once that
+  // is said the key's line, had it one, would have been written.
+  await page.getByRole("button", { name: "Take this day" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("menuitem", { name: /^Copy the link/ }).press("Enter");
+  const saidSince = () =>
+    page.evaluate(
+      (since) => window.statusLog.filter(({ t, text }) => t >= since && text !== ""),
+      since,
+    );
+  await expect
+    .poll(async () => (await saidSince()).some(({ text }) => COPY_SAID.test(text)))
+    .toBe(true);
+  const said = (await saidSince()).filter(({ text }) => !COPY_SAID.test(text));
   const after = await keyed.getAttribute("aria-valuetext");
   await page.mouse.up();
 

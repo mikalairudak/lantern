@@ -277,6 +277,8 @@ const NO_REPLAN: ReplanControls = {
 export const ONE_CHANGE_AT_A_TIME = "one change at a time";
 /** What a screen reader hears once a day it heard being written is whole. */
 export const THE_DAY_IS_WRITTEN = "The day is written";
+/** What the status says through a wait while the day is written. */
+const WRITING_THE_DAY = "Writing the day";
 
 /** No way to take the day along: no menu is drawn, and the new day stands in the row. */
 const NO_WAYS_ALONG: readonly DayMenuItem[] = [];
@@ -429,6 +431,8 @@ interface DayStageHeaderProps {
    * same day came whole: read once, as it mounts, as though this header had heard it.
    */
   isWaitHeard?: boolean;
+  /** Told as the status says the day is being written, where a screen reader can hear it. */
+  onWaitHeard?: () => void;
   /** The word a re-plan merged for, which takes the focus back when it is drawn anew. */
   focusedWord?: AssumableFactKey | null;
   /**
@@ -614,6 +618,7 @@ export function DayStageHeader({
   isCityFocused,
   isBehindStart = false,
   isWaitHeard = false,
+  onWaitHeard,
   focusedWord = null,
   replan: givenReplan = NO_REPLAN,
   onPointToFork = ignore,
@@ -1035,7 +1040,7 @@ export function DayStageHeader({
         : status === "idle" && setAsideHeard !== null
           ? setAsideHeard
           : isWritingSaid
-            ? "Writing the day"
+            ? WRITING_THE_DAY
             : null;
   // A change line a higher line has stood over is let go, never said once that line leaves,
   // as it would come late or a second time; every act empties the line first, so the next
@@ -1053,6 +1058,16 @@ export function DayStageHeader({
   // drawn whole, or written behind the start screen, says nothing (`docs/decisions.md`, "A day
   // heard being written says once that it is whole").
   const [isWritingHeard, setIsWritingHeard] = useState(isWaitHeard);
+  // The page carries the wait to a day drawn whole in place of this run only once the status
+  // has said it.
+  const isWaitInStatus = higherLine === WRITING_THE_DAY;
+  const onWaitHeardNow = useRef(onWaitHeard);
+  useLayoutEffect(() => {
+    onWaitHeardNow.current = onWaitHeard;
+  });
+  useEffect(() => {
+    if (isWaitInStatus) onWaitHeardNow.current?.();
+  }, [isWaitInStatus]);
   // Drawn with a wait carried from the run before, the status is put on the page with this
   // header: it stands empty `STATUS_STANDS_MS` before it may say the day is written.
   const [hasStatusStood, setHasStatusStood] = useState(!isWaitHeard);

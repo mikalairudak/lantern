@@ -470,8 +470,10 @@ function LineWords({ line }: { line: WorkLine }): ReactNode {
  * chosen. What a proposal would change is read in the row and never said here: it follows the
  * energy and a swap, and a region whose words change says "ready" again. Words that come
  * within `STATUS_STANDS_MS` of the region coming onto the page wait out that time, so a
- * failure at once is a change of a region that stood; words it is drawn with stand from its
- * first frame, as a fork drawn again in the other view says nothing again.
+ * failure at once is a change of a region that stood. A failure's words wait it out even when
+ * the region is drawn with them, as a fork whose rows wait for their place draws it only once
+ * the failure has come; "ready" it is drawn with stands from its first frame, as a fork drawn
+ * again in the other view says nothing again.
  */
 export function ForkStatus({ view }: { view: ForkView }) {
   const said = view.isReady
@@ -487,7 +489,7 @@ export function ForkStatus({ view }: { view: ForkView }) {
   }, []);
   return (
     <p role="status" className="sr-only">
-      {hasStood || said === bornWith ? said : ""}
+      {hasStood || (said === bornWith && !view.isFailed) ? said : ""}
     </p>
   );
 }

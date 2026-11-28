@@ -13,8 +13,8 @@ export const AS_FIRST_PLANNED = "As first planned";
 /**
  * The visitor's own change to the day, as it stood at the act: what is said of it is worked out
  * once, from the day as it stands once the status has stood empty after the act
- * (`useChangeHeard`), against the day as
- * the act found it: its clause, and whether every stop showed its planned place.
+ * (`useChangeHeard`), against the day as the act found it: its clause, and whether every stop
+ * showed its planned place.
  */
 export type DayChange =
   /** A swap at one stop: a version's arrow or swipe on the plan, a bead, a stop's arrow key. */
@@ -51,9 +51,9 @@ export interface DayAfterChange {
  * What a screen reader is told of a change, "" for nothing: the place now standing at a swapped
  * stop, then what the change did to the day, the plan regained or the headline's new clause,
  * never a clause it left as it was. A place the act left as it was (the same place, by its id),
- * as at an act the curve refuses while a drag is held, is not said, nor is a place with no name, which leaves what the
- * act did to the day said alone (`docs/decisions.md`, "The visitor's own change to the day is
- * said from the header's status").
+ * as at an act the curve refuses while a drag is held, is not said, nor is a place with no
+ * name, which leaves what the act did to the day said alone (`docs/decisions.md`, "The
+ * visitor's own change to the day is said from the header's status").
  */
 export function changeLineOf(change: DayChange, after: DayAfterChange): string {
   if (change.kind === "energy") return change.line;
@@ -88,12 +88,13 @@ export interface ChangeHeard {
 }
 
 /**
- * What a screen reader is told of the visitor's last change to the day, for `NOTICE_HEARD_MS`.
- * Each act empties the status, so one that says the same words as the one before is still a
- * change heard; once it has stood empty (`useSaidAgain`), by when the day has taken the act,
- * its line is worked out from the day as it stands and kept as written. Once written, the line only ever gives way to "": a
- * change that is no act, a re-plan landing or picks brought back, never rewrites it
- * (`docs/decisions.md`, "The visitor's own change to the day is said from the header's status").
+ * What a screen reader is told of the visitor's last change to the day, for `NOTICE_HEARD_MS`
+ * from when it is written. Each act empties the status, so one that says the same words as the
+ * one before is still a change heard; once it has stood empty (`useSaidAgain`), by when the day
+ * has taken the act, its line is worked out from the day as it stands and kept as written. Once
+ * written, the line only ever gives way to "": a change that is no act, a re-plan landing or
+ * picks brought back, never rewrites it (`docs/decisions.md`, "The visitor's own change to the
+ * day is said from the header's status").
  */
 export function useChangeHeard(after: DayAfterChange): ChangeHeard {
   const [change, setChange] = useState<DayChange | null>(null);
@@ -104,16 +105,18 @@ export function useChangeHeard(after: DayAfterChange): ChangeHeard {
   if (isSaid && change !== null && written?.change !== change) {
     setWritten({ change, line: changeLineOf(change, after) });
   }
+  // Its hold runs from the render it is written in, so the line stands the whole of it.
+  const isWritten = change !== null && written?.change === change;
   useEffect(() => {
-    if (change === null) return undefined;
+    if (!isWritten) return undefined;
     const quiet = window.setTimeout(() => setChange(null), NOTICE_HEARD_MS);
     return () => window.clearTimeout(quiet);
-  }, [change]);
+  }, [isWritten, change]);
   const hear = useCallback((act: DayChange) => {
     setChange(act);
     setActs((count) => count + 1);
   }, []);
   const drop = useCallback(() => setChange(null), []);
-  const line = change !== null && written?.change === change ? written.line : "";
+  const line = isWritten ? written.line : "";
   return { line, hear, drop };
 }
