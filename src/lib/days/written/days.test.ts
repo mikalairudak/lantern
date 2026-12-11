@@ -10,6 +10,7 @@ import {
   WRITTEN_DAYS,
   WRITTEN_SEASONS,
   writtenDayAt,
+  servedSeasonsOf,
   writtenDayNameOf,
   writtenSeasonsAt,
   writtenDayFor,
@@ -34,6 +35,27 @@ describe("the written days", () => {
     expect(writtenDayNameOf(christmas!.written)).toBe("Paris, 2026-12-20");
     const names = WRITTEN_DAYS.map(writtenDayNameOf);
     expect(new Set(names).size).toBe(names.length);
+  });
+});
+
+describe("the seasons a server serves", () => {
+  const cities = WRITTEN_SEASONS;
+
+  it("are every city's, as written, unless the server is told otherwise", () => {
+    expect(servedSeasonsOf(cities, undefined)).toBe(cities);
+    expect(servedSeasonsOf(cities, "every")).toBe(cities);
+  });
+
+  it("are each city's first alone, open-ended, for the e2e server, whose specs name its places", () => {
+    const first = servedSeasonsOf(cities, "first");
+    expect(first).toHaveLength(cities.length);
+    first.forEach((seasons, index) => {
+      const [only, ...rest] = seasons;
+      expect(rest).toEqual([]);
+      expect(only?.written).toBe(cities[index]![0]!.written);
+      expect(only?.from).toBe(cities[index]![0]!.from);
+      expect(only?.through).toBeNull();
+    });
   });
 });
 

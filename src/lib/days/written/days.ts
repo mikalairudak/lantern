@@ -10,21 +10,39 @@ import { isAnsweredByFile, shownDateOf } from "./shown-date";
 import { CITY_SEASONS, START_SEASONS } from "./start-days";
 import { writtenVersionFor } from "./version";
 
+/** Every city Lantern has written a day for, as its seasons, in the order of `WRITTEN_REQUESTS`. */
+const ALL_SEASONS: readonly (readonly WrittenSeason[])[] = [...START_SEASONS, ...CITY_SEASONS];
+
 /**
- * Every city Lantern has written a day for, as its seasons, in the order of `WRITTEN_REQUESTS`:
- * the quick starts' and the city days', the only days the public site serves from a file.
+ * The seasons a server serves: every city's, or with `first` each city's first season alone,
+ * open-ended. The e2e server sets `WRITTEN_SEASONS=first` (`playwright.config.ts`), since a
+ * season comes in on its date and the specs name the first season's places; production never
+ * does. Read on the server: a browser has no such variable and keeps every season.
  */
-export const WRITTEN_SEASONS: readonly (readonly WrittenSeason[])[] = [
-  ...START_SEASONS,
-  ...CITY_SEASONS,
-];
+export function servedSeasonsOf(
+  cities: readonly (readonly WrittenSeason[])[],
+  setting: string | undefined,
+): readonly (readonly WrittenSeason[])[] {
+  if (setting !== "first") return cities;
+  return cities.map((seasons) => [{ ...firstSeasonOf(seasons), through: null }]);
+}
+
+/**
+ * The seasons this server serves (`servedSeasonsOf`), in the order of `WRITTEN_REQUESTS`: the
+ * quick starts' and the city days', the only days the public site serves from a file.
+ */
+export const WRITTEN_SEASONS: readonly (readonly WrittenSeason[])[] = servedSeasonsOf(
+  ALL_SEASONS,
+  process.env.WRITTEN_SEASONS,
+);
 
 /**
  * Every day Lantern has written ahead of time, each once, in the same order: a city's seasons
  * oldest first, a day that comes back in a later season listed only where it first came in.
+ * Every season's, whichever a server serves, so a page and its browser list the same days.
  */
 export const WRITTEN_DAYS: readonly WrittenDay[] = [
-  ...new Set(WRITTEN_SEASONS.flatMap((seasons) => seasons.map(({ written }) => written))),
+  ...new Set(ALL_SEASONS.flatMap((seasons) => seasons.map(({ written }) => written))),
 ];
 
 /**
@@ -33,7 +51,7 @@ export const WRITTEN_DAYS: readonly WrittenDay[] = [
  */
 export function writtenDayNameOf(written: WrittenDay): string {
   const { city, date } = written.request;
-  const seasons = WRITTEN_SEASONS.find((each) => each.some((season) => season.written === written));
+  const seasons = ALL_SEASONS.find((each) => each.some((season) => season.written === written));
   const isLater = seasons !== undefined && firstSeasonOf(seasons).written !== written;
   return isLater ? `${city}, ${date}` : city;
 }
