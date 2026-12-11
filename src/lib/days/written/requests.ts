@@ -37,7 +37,10 @@ const FIRST_STARTS: ReadonlyMap<DayRequest, string> = new Map(
   [...QUICK_STARTS, ...CITY_DAYS].map(({ request, firstStart }) => [request, firstStart]),
 );
 
-/** When a written request's first stop begins in its city, as its start or city day keeps it. */
+/**
+ * The earliest hour a written request's city begins a day in any of its seasons, as its start or
+ * city day keeps it: once it has passed, today's day may be under way.
+ */
 export function firstStartOf(written: DayRequest): string {
   const firstStart = FIRST_STARTS.get(written);
   if (firstStart === undefined) throw new Error(`No written day for ${written.city}`);

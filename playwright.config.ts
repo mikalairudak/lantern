@@ -82,7 +82,14 @@ export default defineConfig({
       // `lantern-dev` (the events spec catches its own in the browser).
       // The studio's login is the run's own, so the dev server asks for a password as
       // production does (`src/lib/http/studio-gate.ts`).
-      env: { NEXT_DIST_DIR: DIST_DIR, DATABASE_URL: "", ...E2E_STUDIO_ENV },
+      // Each city serves its first season alone: a season comes in on its date, and the specs
+      // name the first season's places (`servedSeasonsOf` in `src/lib/days/written/days.ts`).
+      env: {
+        NEXT_DIST_DIR: DIST_DIR,
+        DATABASE_URL: "",
+        WRITTEN_SEASONS: "first",
+        ...E2E_STUDIO_ENV,
+      },
       url: BASE_URL,
       timeout: WEB_SERVER_TIMEOUT_MS,
       // Never attach to whatever already listens on the port: it may be another app.

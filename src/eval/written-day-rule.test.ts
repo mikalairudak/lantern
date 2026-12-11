@@ -3,7 +3,14 @@ import { generateText } from "ai";
 import { describe, expect, it } from "vitest";
 import { BANNED_PHRASES } from "@/lib/quality/banned-phrases";
 import { fakeClaude } from "@/lib/fixtures/live/mock-claude";
-import { dayModelFor, dayRuleLabel, UNDATED_RULE, type DayRule } from "./written-day-rule";
+import {
+  CHRISTMAS_CLOSURES_RULE,
+  CHRISTMAS_RULE,
+  dayModelFor,
+  dayRuleLabel,
+  UNDATED_RULE,
+  type DayRule,
+} from "./written-day-rule";
 
 async function sentWith(rule: DayRule | null) {
   const claude = fakeClaude({ kind: "message", text: "{}", usage: { input: 10, output: 2 } });
@@ -42,13 +49,45 @@ describe("a day written for the site to keep", () => {
     expect(UNDATED_RULE).toContain("Say what the light does at the place and the hour");
   });
 
-  it("names no phrase the day's banned list holds, so the rule cannot teach one", () => {
-    const rule = UNDATED_RULE.toLowerCase();
-    expect(BANNED_PHRASES.filter((phrase) => rule.includes(phrase.toLowerCase()))).toEqual([]);
+  it("lets a Christmas season's day be of the holidays, true on every date it is shown on", () => {
+    expect(CHRISTMAS_RULE).toContain("from 19 December to 6 January");
+    expect(CHRISTMAS_RULE).toContain("Name no single date");
+    expect(CHRISTMAS_RULE).toContain("Choose places that open on public holidays");
+    expect(CHRISTMAS_RULE).toContain("Name no market, show or event unless it runs on every one");
+    expect(CHRISTMAS_RULE).toContain("Never give a clock time for sunrise, sunset or dark");
   });
+
+  it("says the Christmas rule after the day's own instructions, once", async () => {
+    const { body } = await sentWith("christmas");
+    const system = JSON.stringify(body.system);
+
+    expect(system.indexOf("Plan the day.")).toBeLessThan(
+      system.indexOf("19 December to 6 January"),
+    );
+    expect(system.split("19 December to 6 January")).toHaveLength(2);
+  });
+
+  it("names the holidays' closures on top of the Christmas rule, alternatives included", () => {
+    expect(CHRISTMAS_CLOSURES_RULE.startsWith(CHRISTMAS_RULE)).toBe(true);
+    expect(CHRISTMAS_CLOSURES_RULE).toContain("On 25 and 26 December and from 1 to 3 January");
+    expect(CHRISTMAS_CLOSURES_RULE).toContain("covered markets and food halls");
+    expect(CHRISTMAS_CLOSURES_RULE).toContain("each stop and each alternative");
+  });
+
+  it.each([UNDATED_RULE, CHRISTMAS_RULE, CHRISTMAS_CLOSURES_RULE])(
+    "names no phrase the day's banned list holds, so the rule cannot teach one",
+    (text) => {
+      const rule = text.toLowerCase();
+      expect(BANNED_PHRASES.filter((phrase) => rule.includes(phrase.toLowerCase()))).toEqual([]);
+    },
+  );
 
   it("names what it changed for the round's report", () => {
     expect(dayRuleLabel(null)).toBeNull();
     expect(dayRuleLabel("undated")).toBe("the undated rule after the day's instructions");
+    expect(dayRuleLabel("christmas")).toBe("the christmas rule after the day's instructions");
+    expect(dayRuleLabel("christmas-closures")).toBe(
+      "the christmas-closures rule after the day's instructions",
+    );
   });
 });

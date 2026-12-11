@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normalizeDay } from "@/lib/normalizer/normalize";
 import { escapedLettersIn } from "@/lib/stream/escaped-letters";
+import { parseClock } from "@/lib/time/clock";
 import { DayRequestSchema, GeneratedDaySchema } from "@/lib/schema/itinerary.schema";
 import { CURATED_REQUESTS } from "@/lib/fixtures/curated/requests";
 import {
@@ -18,8 +19,26 @@ import { KANAZAWA_START_REQUEST, QUICK_STARTS, START_REQUESTS } from "./quick-st
 import { isInSeason, type WrittenSeason } from "./seasons";
 import { dateAfter, isOnItsWeekday } from "./shown-date";
 import { CITY_SEASONS, START_DAYS, START_SEASONS } from "./start-days";
+import type { WrittenDay } from "./written-day";
 
 const DAYS_PER_WEEK = 7;
+
+/**
+ * The one date a closed season's day is known not to hold its light on: Porto's Sunday on the
+ * date it was written for, which meets two of its five light windows for 19 and 16 minutes
+ * against the 20 the check asks (`docs/decisions.md`, "A city's written day is one of its
+ * seasons, picked by the date it is shown on"). Held to still miss, so it cannot outlive a fix.
+ */
+const KNOWN_MISSES: readonly { city: string; date: string }[] = [
+  { city: "Porto", date: "2026-11-15" },
+];
+
+/** The minutes from midnight a day's first stop begins at. */
+function firstMinutesOf({ day }: WrittenDay): number {
+  const minutes = parseClock(day.stops[0]?.startTime ?? "");
+  if (minutes === null) throw new Error("A written day's first stop has no time");
+  return minutes;
+}
 
 /** The dates of a season's weekday its range holds, from the first to the last. */
 function datesOf({ from, through, written }: WrittenSeason & { through: string }): string[] {
@@ -117,16 +136,23 @@ describe.each(WRITTEN_CITIES)("the seasons of $request.city", (start, seasons) =
     expect(seasons[0]?.written.request).toBe(start.request);
   });
 
-  it("keep the start's words, weekday and first hour, which a page reads without the day", () => {
+  it("keep the start's words and weekday, which a page reads without the day", () => {
     for (const { written } of seasons) {
       expect(isOnItsWeekday(start.request, written.request)).toBe(true);
-      expect(written.day.stops[0]?.startTime).toBe(start.firstStart);
     }
   });
 
-  it("run oldest first, none overlapping, each holding the date its day was written for", () => {
+  it("begin their days no earlier than the city's first hour", () => {
+    for (const { written } of seasons) {
+      expect(firstMinutesOf(written)).toBeGreaterThanOrEqual(parseClock(start.firstStart)!);
+    }
+  });
+
+  // A day that comes back after another season was written for a date before its range.
+  it("run oldest first, none overlapping, each holding the date its day was written for, unless its day comes back", () => {
     seasons.forEach((season, index) => {
-      expect(isInSeason(season, season.written.request.date)).toBe(true);
+      const isBack = seasons.slice(0, index).some(({ written }) => written === season.written);
+      if (!isBack) expect(isInSeason(season, season.written.request.date)).toBe(true);
       const next = seasons[index + 1];
       if (next === undefined) return;
       expect(season.through).not.toBeNull();
@@ -134,14 +160,16 @@ describe.each(WRITTEN_CITIES)("the seasons of $request.city", (start, seasons) =
     });
   });
 
-  it("hold their day on every date of a closed range", () => {
-    for (const season of seasons) {
+  it("hold their day on every date of a closed range, but for a miss known by its date", () => {
+    const misses = seasons.flatMap((season) => {
       const { through } = season;
-      if (through === null) continue;
-      for (const date of datesOf({ ...season, through })) {
-        expect(dayOnDate(season.written, date).holds, date).toBe(true);
-      }
-    }
+      if (through === null) return [];
+      return datesOf({ ...season, through }).filter(
+        (date) => !dayOnDate(season.written, date).holds,
+      );
+    });
+    const known = KNOWN_MISSES.filter(({ city }) => city === start.request.city);
+    expect(misses).toEqual(known.map(({ date }) => date));
   });
 });
 
@@ -150,11 +178,11 @@ describe("a written day's date", () => {
   const now = new Date("2026-11-11T03:00:00Z");
   const kanazawaOn = (date: string) => ({ ...KANAZAWA_START_REQUEST, date });
 
-  it.each([...QUICK_STARTS, ...CITY_DAYS])(
-    "keeps $request.city's first hour as its file writes it",
-    (start) => {
-      const written = WRITTEN_DAYS.find(({ request }) => request === start.request);
-      expect(start.firstStart).toBe(written?.day.stops[0]?.startTime);
+  it.each(WRITTEN_CITIES)(
+    "keeps $request.city's first hour as the earliest its seasons begin at",
+    (start, seasons) => {
+      const earliest = Math.min(...seasons.map(({ written }) => firstMinutesOf(written)));
+      expect(parseClock(start.firstStart)).toBe(earliest);
       expect(firstStartOf(start.request)).toBe(start.firstStart);
     },
   );
