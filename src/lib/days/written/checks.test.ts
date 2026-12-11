@@ -4,6 +4,7 @@ import type { WrittenDay } from "./written-day";
 import { WRITTEN_DAYS, WRITTEN_SEASONS } from "./days";
 import { CITY_PLACE_CHECKS } from "./city-checks";
 import { START_PLACE_CHECKS, writtenChecksOf } from "./checks";
+import { CHRISTMAS_PLACE_CHECKS, christmasChecksOf } from "./christmas-checks";
 
 /** Every place the normalized day shows, by its id. */
 function placeIdsOf({ request, day }: WrittenDay): string[] {
@@ -37,10 +38,23 @@ describe("a written day's checks", () => {
       expect(writtenChecksOf(request.city)).toBe(
         START_PLACE_CHECKS[request.city] ?? CITY_PLACE_CHECKS[request.city],
       );
+      expect(christmasChecksOf(request.city)).toBe(CHRISTMAS_PLACE_CHECKS[request.city]);
+    }
+  });
+
+  it("are a season's own run's: its present day's, or its Christmas day's", () => {
+    for (const [present, christmas, back] of WRITTEN_SEASONS) {
+      const city = present!.written.request.city;
+      expect(present!.checks).toBe(writtenChecksOf(city));
+      expect(christmas!.checks).toBe(christmasChecksOf(city));
+      expect(back!.checks).toBe(writtenChecksOf(city));
     }
   });
 
   it("are asked for no day but a written one: a day written by hand has none, and says so", () => {
     expect(() => writtenChecksOf("Kyoto")).toThrow("The written day in Kyoto has no place checks");
+    expect(() => christmasChecksOf("Kyoto")).toThrow(
+      "The Christmas day in Kyoto has no place checks",
+    );
   });
 });

@@ -19,10 +19,24 @@ export const WRITTEN_SEASONS: readonly (readonly WrittenSeason[])[] = [
   ...CITY_SEASONS,
 ];
 
-/** Every day Lantern has written ahead of time, each season of each city, in the same order. */
-export const WRITTEN_DAYS: readonly WrittenDay[] = WRITTEN_SEASONS.flatMap((seasons) =>
-  seasons.map(({ written }) => written),
-);
+/**
+ * Every day Lantern has written ahead of time, each once, in the same order: a city's seasons
+ * oldest first, a day that comes back in a later season listed only where it first came in.
+ */
+export const WRITTEN_DAYS: readonly WrittenDay[] = [
+  ...new Set(WRITTEN_SEASONS.flatMap((seasons) => seasons.map(({ written }) => written))),
+];
+
+/**
+ * A day as a list of days names it, as the lab's do: its city, and the date it was written for
+ * when it is not the city's first written day, so a city's seasons read apart.
+ */
+export function writtenDayNameOf(written: WrittenDay): string {
+  const { city, date } = written.request;
+  const seasons = WRITTEN_SEASONS.find((each) => each.some((season) => season.written === written));
+  const isLater = seasons !== undefined && firstSeasonOf(seasons).written !== written;
+  return isLater ? `${city}, ${date}` : city;
+}
 
 /**
  * The season whose file answers this request at an instant, or null: a season's own request

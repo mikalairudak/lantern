@@ -2,7 +2,8 @@ import { beadOrderOf, candidatesOf } from "@/features/abacus/curve";
 import { completeDraftOf, type StopDraft } from "@/features/abacus/day-draft";
 import { dayContextOf } from "@/features/abacus/light";
 import { itineraryOf, type ExampleDay } from "@/features/abacus/stop-row-examples";
-import { WRITTEN_DAYS } from "@/lib/days/written/days";
+import { WRITTEN_SEASONS } from "@/lib/days/written/days";
+import { firstSeasonOf } from "@/lib/days/written/seasons";
 import { ALICANTE_DAY } from "@/lib/fixtures/curated/alicante";
 import { KYOTO_DAY } from "@/lib/fixtures/curated/kyoto";
 import { LISBON_DAY } from "@/lib/fixtures/curated/lisbon";
@@ -67,8 +68,14 @@ function sidesOf(stop: Stop): { before: string | null; after: string | null } {
 type Sides = ReturnType<typeof sidesOf>;
 
 /**
- * The stop of the days the site serves that scores highest among those `isWanted` keeps, as
- * the plan draws it on its own day.
+ * Each city's first day, the start's own: the examples are drawn from these, so a season added
+ * to a city leaves the matrix's rows as they are.
+ */
+const FIRST_DAYS = WRITTEN_SEASONS.map((seasons) => firstSeasonOf(seasons).written);
+
+/**
+ * The stop of the cities' first days that scores highest among those `isWanted` keeps, as the
+ * plan draws it on its own day.
  */
 function writtenStopBy(
   isWanted: (sides: Sides) => boolean,
@@ -76,7 +83,7 @@ function writtenStopBy(
 ): () => PlanRowStill {
   return () => {
     let best: (PlanRowStill & { score: number }) | null = null;
-    for (const written of WRITTEN_DAYS) {
+    for (const written of FIRST_DAYS) {
       const itinerary = itineraryOf(written);
       for (const stop of itinerary.stops) {
         const sides = sidesOf(stop);

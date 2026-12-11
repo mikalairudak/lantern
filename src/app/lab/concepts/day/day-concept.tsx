@@ -6,7 +6,7 @@ import { Day, type DayHandle } from "@/features/day/day";
 import type { WrittenDay } from "@/lib/days/written/written-day";
 import { CURATED_DAYS } from "@/lib/fixtures/curated/curated-days";
 import { NEVER_QUIET_DAY } from "@/lib/fixtures/edge/edge-days";
-import { WRITTEN_DAYS } from "@/lib/days/written/days";
+import { WRITTEN_DAYS, writtenDayNameOf } from "@/lib/days/written/days";
 import { PACES, type Pace } from "../../stream/frames";
 import { THEME_CHOICES, type ThemeChoice } from "@/features/theme/theme";
 import { BENCH_ENDINGS, BENCH_PACE, benchSourceFor, type BenchEnding } from "./endings";
@@ -18,7 +18,7 @@ const PACE_NAMES = Object.keys(PACES);
  * The days the bench plays: the ones written by hand, Kyoto first, which the bench's design
  * notes were measured on; a live day's shape none of them has, a lively day that never goes
  * quiet, its quietest lane empty and its twins at one energy; and the days the site serves,
- * the starts', whose endings are a written day's.
+ * each season's, whose endings are a written day's.
  */
 const BENCH_DAYS: readonly WrittenDay[] = [...CURATED_DAYS, NEVER_QUIET_DAY, ...WRITTEN_DAYS];
 
@@ -52,7 +52,7 @@ export function DayConcept() {
       {/* A new day or ending remounts the day, so its first play ends as chosen; a pace
           changes the next play, never the one on screen. */}
       <Day
-        key={`${curated.request.city}:${ending.key}:${isLive}:${replays}`}
+        key={`${writtenDayNameOf(curated)}:${ending.key}:${isLive}:${replays}`}
         first={curated.request}
         sourceFor={sourceFor}
         isLive={isLive}
@@ -108,16 +108,17 @@ export function DayConcept() {
             <BenchChoice label="Day">
               <select
                 className={SELECT_CLASSES}
-                value={curated.request.city}
+                value={writtenDayNameOf(curated)}
                 onChange={(event) =>
                   setCurated(
-                    BENCH_DAYS.find((each) => each.request.city === event.target.value) ?? curated,
+                    BENCH_DAYS.find((each) => writtenDayNameOf(each) === event.target.value) ??
+                      curated,
                   )
                 }
               >
-                {BENCH_DAYS.map(({ request }) => (
-                  <option key={request.city} value={request.city}>
-                    {request.city}
+                {BENCH_DAYS.map((each) => (
+                  <option key={writtenDayNameOf(each)} value={writtenDayNameOf(each)}>
+                    {writtenDayNameOf(each)}
                   </option>
                 ))}
               </select>

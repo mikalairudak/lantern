@@ -4,25 +4,46 @@ import { daySlugOf } from "../address";
 import { writtenChecksOf } from "./checks";
 import { INDEX_REQUESTS, LONDON_REQUEST } from "./city-days";
 import {
+  normalizedDayOf,
   normalizedDayOn,
   shownWrittenDayAt,
   WRITTEN_DAYS,
+  WRITTEN_SEASONS,
   writtenDayAt,
+  writtenDayNameOf,
+  writtenSeasonsAt,
   writtenDayFor,
   writtenDayOn,
 } from "./days";
 import { firstStartOf, WRITTEN_REQUESTS } from "./requests";
+import { firstSeasonOf } from "./seasons";
 import { shownDateOf } from "./shown-date";
 import { writtenVersionOf } from "./version";
+
+describe("the written days", () => {
+  it("list each day a city serves once, a day that comes back after another season too", () => {
+    const everySeason = WRITTEN_SEASONS.flat().map(({ written }) => written);
+    expect(new Set(WRITTEN_DAYS)).toEqual(new Set(everySeason));
+    expect(new Set(WRITTEN_DAYS).size).toBe(WRITTEN_DAYS.length);
+    expect(everySeason.length).toBeGreaterThan(WRITTEN_DAYS.length);
+  });
+
+  it("are named by their city, and a later season's by its date too, so no two read alike", () => {
+    const [present, christmas] = writtenSeasonsAt("paris")!;
+    expect(writtenDayNameOf(present!.written)).toBe("Paris");
+    expect(writtenDayNameOf(christmas!.written)).toBe("Paris, 2026-12-20");
+    const names = WRITTEN_DAYS.map(writtenDayNameOf);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
 
 describe("writtenDayAt", () => {
   it("knows each day's first place as its stream will say it, so its sun is the stream's", () => {
     // The page passes it to the day before the stream: a place moved by the normalizer
     // would say one sunrise in the page's HTML and another once the first stop came.
-    for (const { request, day } of WRITTEN_DAYS) {
-      const written = writtenDayAt(daySlugOf(request));
-      expect(written?.itinerary.stops[0]?.primary.coordinates).toEqual(
-        day.stops[0]?.place.coordinates,
+    for (const written of WRITTEN_DAYS) {
+      expect(normalizedDayOf(written).itinerary.stops[0]?.primary.coordinates).toEqual(
+        written.day.stops[0]?.place.coordinates,
       );
     }
   });
@@ -48,12 +69,14 @@ const INSTANTS = [
   "2026-11-15T22:00:00Z",
 ].map((instant) => new Date(instant));
 
-describe.each(WRITTEN_REQUESTS.map((request, index) => [request, WRITTEN_DAYS[index]!] as const))(
-  "the written day in $city, in its one open season",
+const FIRST_DAYS = WRITTEN_SEASONS.map((seasons) => firstSeasonOf(seasons).written);
+
+describe.each(WRITTEN_REQUESTS.map((request, index) => [request, FIRST_DAYS[index]!] as const))(
+  "the written day in $city, in November, its first season",
   (request, start) => {
     const slug = daySlugOf(request);
 
-    it.each(INSTANTS)("is drawn at %s as it was before cities had seasons", (now) => {
+    it.each(INSTANTS)("is drawn at %s from its first season", (now) => {
       const date = shownDateOf(request, firstStartOf(request), now);
       expect(shownWrittenDayAt(slug, now)).toEqual({
         ...normalizedDayOn(start, date),
@@ -63,10 +86,13 @@ describe.each(WRITTEN_REQUESTS.map((request, index) => [request, WRITTEN_DAYS[in
       });
     });
 
-    it.each(INSTANTS)("plays from the route and is re-planned at %s from its one file", (now) => {
-      const date = shownDateOf(request, firstStartOf(request), now);
-      expect(writtenDayFor({ ...request, date }, now)).toBe(start);
-      expect(writtenDayOn(slug, date, now)).toEqual(normalizedDayOn(start, date));
-    });
+    it.each(INSTANTS)(
+      "plays from the route and is re-planned at %s from its first season's file",
+      (now) => {
+        const date = shownDateOf(request, firstStartOf(request), now);
+        expect(writtenDayFor({ ...request, date }, now)).toBe(start);
+        expect(writtenDayOn(slug, date, now)).toEqual(normalizedDayOn(start, date));
+      },
+    );
   },
 );

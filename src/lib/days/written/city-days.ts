@@ -94,7 +94,7 @@ export const LONDON_REQUEST: DayRequest = startRequestOf({
 export const CITY_DAYS: readonly CityDay[] = [
   { country: "France", request: PARIS_REQUEST, firstStart: "10:00" },
   { country: "Japan", request: TOKYO_REQUEST, firstStart: "07:30" },
-  { country: "Italy", request: ROME_REQUEST, firstStart: "09:45" },
+  { country: "Italy", request: ROME_REQUEST, firstStart: "09:30" },
   { country: "United States", request: NEW_YORK_REQUEST, firstStart: "10:00" },
   { country: "Netherlands", request: AMSTERDAM_REQUEST, firstStart: "10:00" },
   { country: "Spain", request: BARCELONA_REQUEST, firstStart: "10:00" },
