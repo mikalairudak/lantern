@@ -54,8 +54,9 @@ function seasonOf(from: string, written: WrittenDay): WrittenSeason {
 
 /**
  * Each start's seasons, in the order of `QUICK_STARTS`, oldest first, none overlapping. Every
- * season of a city keeps the start's words, weekday and first hour, which a page reads without
- * the day's text, and the first is the start's own request; `start-days.test.ts` holds both.
+ * season of a city keeps the start's words and weekday, which a page reads without the day's
+ * text, and its first stop begins at or after the start's first hour; the first season is the
+ * start's own request. `start-days.test.ts` holds each.
  */
 export const START_SEASONS: readonly (readonly WrittenSeason[])[] = [
   [seasonOf("2026-11-07", BOLOGNA_START_DAY)],

@@ -24,9 +24,9 @@ export interface QuickStart {
    */
   request: DayRequest;
   /**
-   * When the day's first stop begins in its city, as its file writes it: until then the day
-   * can still be shown on today's date. Kept here so a page can say the date without loading
-   * the day's text; a test holds it to the file.
+   * The earliest hour at which the first stop of any of the city's seasons begins: until then
+   * the day can still be shown on today's date, whichever season that date picks. Kept here so
+   * a page can say the date without loading the day's text; a test holds it to the files.
    */
   firstStart: string;
   /** The country's other cities, likeliest first, for a day written anew. */

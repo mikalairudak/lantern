@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normalizeDay } from "@/lib/normalizer/normalize";
 import { escapedLettersIn } from "@/lib/stream/escaped-letters";
+import { parseClock } from "@/lib/time/clock";
 import { DayRequestSchema, GeneratedDaySchema } from "@/lib/schema/itinerary.schema";
 import { CURATED_REQUESTS } from "@/lib/fixtures/curated/requests";
 import {
@@ -18,8 +19,16 @@ import { KANAZAWA_START_REQUEST, QUICK_STARTS, START_REQUESTS } from "./quick-st
 import { isInSeason, type WrittenSeason } from "./seasons";
 import { dateAfter, isOnItsWeekday } from "./shown-date";
 import { CITY_SEASONS, START_DAYS, START_SEASONS } from "./start-days";
+import type { WrittenDay } from "./written-day";
 
 const DAYS_PER_WEEK = 7;
+
+/** The minutes from midnight a day's first stop begins at. */
+function firstMinutesOf({ day }: WrittenDay): number {
+  const minutes = parseClock(day.stops[0]?.startTime ?? "");
+  if (minutes === null) throw new Error("A written day's first stop has no time");
+  return minutes;
+}
 
 /** The dates of a season's weekday its range holds, from the first to the last. */
 function datesOf({ from, through, written }: WrittenSeason & { through: string }): string[] {
@@ -117,10 +126,15 @@ describe.each(WRITTEN_CITIES)("the seasons of $request.city", (start, seasons) =
     expect(seasons[0]?.written.request).toBe(start.request);
   });
 
-  it("keep the start's words, weekday and first hour, which a page reads without the day", () => {
+  it("keep the start's words and weekday, which a page reads without the day", () => {
     for (const { written } of seasons) {
       expect(isOnItsWeekday(start.request, written.request)).toBe(true);
-      expect(written.day.stops[0]?.startTime).toBe(start.firstStart);
+    }
+  });
+
+  it("begin their days no earlier than the city's first hour", () => {
+    for (const { written } of seasons) {
+      expect(firstMinutesOf(written)).toBeGreaterThanOrEqual(parseClock(start.firstStart)!);
     }
   });
 
@@ -150,11 +164,11 @@ describe("a written day's date", () => {
   const now = new Date("2026-11-11T03:00:00Z");
   const kanazawaOn = (date: string) => ({ ...KANAZAWA_START_REQUEST, date });
 
-  it.each([...QUICK_STARTS, ...CITY_DAYS])(
-    "keeps $request.city's first hour as its file writes it",
-    (start) => {
-      const written = WRITTEN_DAYS.find(({ request }) => request === start.request);
-      expect(start.firstStart).toBe(written?.day.stops[0]?.startTime);
+  it.each(WRITTEN_CITIES)(
+    "keeps $request.city's first hour as the earliest its seasons begin at",
+    (start, seasons) => {
+      const earliest = Math.min(...seasons.map(({ written }) => firstMinutesOf(written)));
+      expect(parseClock(start.firstStart)).toBe(earliest);
       expect(firstStartOf(start.request)).toBe(start.firstStart);
     },
   );

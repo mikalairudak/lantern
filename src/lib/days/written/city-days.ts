@@ -90,7 +90,7 @@ export const LONDON_REQUEST: DayRequest = startRequestOf({
   company: "friends",
 });
 
-/** Each city's day, its first hour as its file writes it; a test holds the hour to the file. */
+/** Each city's day, its first hour the earliest of its seasons'; a test holds the hour to the files. */
 export const CITY_DAYS: readonly CityDay[] = [
   { country: "France", request: PARIS_REQUEST, firstStart: "10:00" },
   { country: "Japan", request: TOKYO_REQUEST, firstStart: "07:30" },
