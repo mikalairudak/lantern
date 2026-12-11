@@ -11,7 +11,7 @@ import { withRuleAfterInstructions } from "./shadow-experiment";
  * visitor's day is read on its own date.
  */
 
-export const DAY_RULES = ["undated", "christmas"] as const;
+export const DAY_RULES = ["undated", "christmas", "christmas-closures"] as const;
 export type DayRule = (typeof DAY_RULES)[number];
 
 /**
@@ -38,9 +38,18 @@ export const CHRISTMAS_RULE = `This day is kept and shown again on the same week
 4. Never give a clock time for sunrise, sunset or dark, nor say when the light goes.
 Say what the light does at the place and the hour instead, as the voice asks.`;
 
+/**
+ * The Christmas rule with the holidays' closures named, for a city whose day under the plain rule
+ * still sent a visitor to a market, a monument or a museum on a date it is shut: the model knows
+ * those dates when they are named, and not when they are only implied.
+ */
+export const CHRISTMAS_CLOSURES_RULE = `${CHRISTMAS_RULE}
+On 25 and 26 December and from 1 to 3 January, take as shut: markets of every kind, covered markets and food halls among them, and the streets of stalls around them; museums and galleries; state monuments, fortresses and archaeological sites; shops and shopping streets. Plan the day so each stop and each alternative still works on those dates, and say nothing that is only true on other dates, such as a market's stalls closing or every stall being open.`;
+
 const RULES: Readonly<Record<DayRule, string>> = {
   undated: UNDATED_RULE,
   christmas: CHRISTMAS_RULE,
+  "christmas-closures": CHRISTMAS_CLOSURES_RULE,
 };
 
 /** How a round says what it changed on the day's call, or null for a day as production sends it. */

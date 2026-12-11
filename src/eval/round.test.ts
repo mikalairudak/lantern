@@ -267,7 +267,7 @@ describe("liveEvalSettingsOf", () => {
       shadow: { effort: null, rule: null },
     });
     expect(liveEvalSettingsOf({ ...day, EVAL_DAY_RULE: "dated" })).toEqual({
-      problem: 'EVAL_DAY_RULE is "dated"; it is one of undated, christmas.',
+      problem: 'EVAL_DAY_RULE is "dated"; it is one of undated, christmas, christmas-closures.',
     });
     expect(liveEvalSettingsOf({ EVAL_ROUND: "intake", EVAL_DAY_RULE: "undated" })).toEqual({
       problem: "EVAL_DAY_RULE changes a day round's call; set EVAL_ROUND=day.",
