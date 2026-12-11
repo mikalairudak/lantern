@@ -5,9 +5,10 @@ import type { PlaceCheck } from "@/lib/places/verify-place";
  * answered them then (`docs/grounding.md`), recorded as the starts' are (`checks.ts`): a meal by
  * its area, any other place by its name, a place confirmed by name with the provider's point, and
  * only the places the normalizer keeps. Keyed by the city, then by the id the normalizer gives
- * each place. Written from the place round's records of the `christmas` round, each day's
- * generation named above its checks, and carried by the city's Christmas season
- * (`docs/decisions.md`, "A city's written day has a Christmas season").
+ * each place. Written from the place round's records of the `christmas` round, and of the
+ * `christmas-closures` round for Kanazawa, Nafplio, Amsterdam and London, each day's generation
+ * named above its checks, and carried by the city's Christmas season (`docs/decisions.md`, "A
+ * city's written day has a Christmas season").
  *
  * Data © OpenStreetMap contributors, under the ODbL, provided by Geoapify (`NOTICE`).
  */
@@ -454,42 +455,10 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
       source: "geoapify",
     },
   },
-  // christmas, generation 94616d56-6bcb-434b-aa70-a59877c5486b, 2026-12-19
+  // christmas-closures, generation 042419bf-081d-4bb9-86ca-bc4cd1f7c25d, 2026-12-19
   Kanazawa: {
-    // Coffee along Omicho Ichiba
+    // Kenroku-en
     "stop-0:p": {
-      kind: "verified",
-      by: "area",
-      lat: 36.5718,
-      lng: 136.6577,
-      placesAround: 6,
-      source: "geoapify",
-    },
-    // Omicho Ichiba
-    "stop-1:p": { kind: "unverified", reason: "no-match" },
-    // Oyama Jinja
-    "stop-2:p": {
-      kind: "verified",
-      by: "name",
-      lat: 36.5659713,
-      lng: 136.6554788,
-      providerId:
-        "511527adaef914614059c0fc5fbf71484240f00102f9018bee610c00000000c002019203124f79616d612d6a696e6a6120536872696e65",
-      source: "geoapify",
-    },
-    // Naga-machi Buke Yashiki District
-    "stop-3:p": { kind: "unverified", reason: "no-match" },
-    // Soba and tempura near Korinbo
-    "stop-4:p": {
-      kind: "verified",
-      by: "area",
-      lat: 36.5612,
-      lng: 136.658,
-      placesAround: 13,
-      source: "geoapify",
-    },
-    // Kenrokuen
-    "stop-5:p": {
       kind: "verified",
       by: "name",
       lat: 36.5624267,
@@ -498,62 +467,122 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
         "515d2b46023215614059d8721d99fd474240f00102f9011356ff0200000000c0020192030f4b656e726f6b752d656e205061726b",
       source: "geoapify",
     },
-    // Higashi Chaya District
-    "stop-6:p": { kind: "unverified", reason: "no-match" },
-    // Kaga cuisine along Kazuemachi
-    "stop-7:p": {
+    // Coffee on Hirosaka Street
+    "stop-1:p": {
       kind: "verified",
       by: "area",
-      lat: 36.5697,
-      lng: 136.6644,
-      placesAround: 8,
+      lat: 36.5636,
+      lng: 136.659,
+      placesAround: 6,
       source: "geoapify",
     },
-    // Asanogawa Riverbank Path
-    "stop-8:p": { kind: "unverified", reason: "no-match" },
-    // Tea and sweets in Higashi Chaya
-    "stop-0:a1": {
-      kind: "verified",
-      by: "area",
-      lat: 36.572,
-      lng: 136.6659,
-      placesAround: 14,
-      source: "geoapify",
-    },
-    // Omicho Ichiba east lanes
-    "stop-1:a1": { kind: "unverified", reason: "no-match" },
-    // Nishi Chaya District
-    "stop-3:a1": { kind: "unverified", reason: "no-match" },
-    // Korinbo Shopping Streets
-    "stop-3:a2": { kind: "unverified", reason: "no-match" },
-    // Izakaya along Katamachi
-    "stop-4:a2": {
-      kind: "verified",
-      by: "area",
-      lat: 36.56,
-      lng: 136.656,
-      placesAround: 3,
-      source: "geoapify",
-    },
-    // Ishikawa Prefectural Noh Theatre Lawn
-    "stop-5:a1": { kind: "unverified", reason: "no-match" },
-    // Kanazawa Castle Park
-    "stop-5:a2": { kind: "unverified", reason: "no-match" },
-    // Kazuemachi Chaya District
-    "stop-6:a1": { kind: "unverified", reason: "no-match" },
-    // Sushi along Omicho edges
-    "stop-7:a1": {
+    // Nagamachi Samurai District
+    "stop-2:p": { kind: "unverified", reason: "no-match" },
+    // Seafood bowls near Omicho
+    "stop-3:p": {
       kind: "verified",
       by: "area",
       lat: 36.5718,
-      lng: 136.6577,
+      lng: 136.658,
       placesAround: 20,
       source: "geoapify",
     },
-    // Ushi-no-Hone Bridge
-    "stop-8:a1": { kind: "unverified", reason: "no-match" },
-    // Higashi Chaya Evening Street
-    "stop-8:a2": { kind: "unverified", reason: "no-match" },
+    // Higashi Chaya District
+    "stop-4:p": { kind: "unverified", reason: "no-match" },
+    // Sai River Bank at Umenohashi
+    "stop-5:p": { kind: "unverified", reason: "no-match" },
+    // Oden along Katamachi
+    "stop-6:p": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5632,
+      lng: 136.6537,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Oyama Shrine
+    "stop-0:a1": {
+      kind: "verified",
+      by: "name",
+      lat: 36.566036,
+      lng: 136.6558803,
+      providerId:
+        "51e7d2aef8fc14614059e82d1ede73484240f00102f90105dd171200000000c002019203164f79616d6120536872696e65204d61696e2048616c6c",
+      source: "geoapify",
+    },
+    // Tea along Hirosaka Street
+    "stop-1:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5633,
+      lng: 136.6585,
+      placesAround: 5,
+      source: "geoapify",
+    },
+    // Coffee beside the Kanazawa 21st Century Museum
+    "stop-1:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5607,
+      lng: 136.6584,
+      placesAround: 6,
+      source: "geoapify",
+    },
+    // Nomura-ke Samurai House Gardens
+    "stop-2:a1": { kind: "unverified", reason: "no-match" },
+    // Korinbo Streets
+    "stop-2:a2": { kind: "unverified", reason: "no-match" },
+    // Soba along Higashi Chaya Street
+    "stop-3:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5724,
+      lng: 136.666,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Sushi along Omicho Street
+    "stop-3:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5715,
+      lng: 136.6578,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Kazue-machi Chaya Street
+    "stop-4:a1": { kind: "unverified", reason: "no-match" },
+    // Sweets along Higashi Chaya Street
+    "stop-4:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5727,
+      lng: 136.6667,
+      placesAround: 13,
+      source: "geoapify",
+    },
+    // Asano River Bank near Kazue-machi
+    "stop-5:a1": { kind: "unverified", reason: "no-match" },
+    // Omicho Dori Street
+    "stop-5:a2": { kind: "unverified", reason: "no-match" },
+    // Soba in Nagamachi
+    "stop-6:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5615,
+      lng: 136.653,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Izakaya along Katamachi
+    "stop-6:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 36.5635,
+      lng: 136.654,
+      placesAround: 7,
+      source: "geoapify",
+    },
   },
   // christmas, generation cc8e8c7f-566d-4428-961f-6043787148ac, 2026-12-20
   Madrid: {
@@ -839,90 +868,121 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
     // Ledig Erf
     "stop-5:a2": { kind: "unverified", reason: "too-few-places" },
   },
-  // christmas, generation e414c399-9548-4cb7-85c1-5ac5336acede, 2026-12-19
+  // christmas-closures, generation 962e7e12-88ab-46d3-8667-8453ab5238c8, 2026-12-19
   Nafplio: {
     // Coffee on Syntagma Square
     "stop-0:p": {
       kind: "verified",
       by: "area",
-      lat: 37.5679,
-      lng: 22.8043,
-      placesAround: 4,
+      lat: 37.5673,
+      lng: 22.8055,
+      placesAround: 8,
       source: "geoapify",
     },
-    // Palamidi Fortress
+    // Arvanitia Promenade
     "stop-1:p": { kind: "unverified", reason: "no-match" },
-    // Souvlaki on Staikopoulou
+    // Meze along Staikopoulou
     "stop-2:p": {
       kind: "verified",
       by: "area",
-      lat: 37.5671,
-      lng: 22.8059,
-      placesAround: 4,
+      lat: 37.5668,
+      lng: 22.8037,
+      placesAround: 14,
       source: "geoapify",
     },
-    // Church of Agios Spyridon
+    // Agios Spyridon Church
     "stop-3:p": { kind: "unverified", reason: "no-match" },
-    // Arvanitia Promenade
+    // Waterfront Promenade by the Port
     "stop-4:p": { kind: "unverified", reason: "no-match" },
-    // Seafood by the Old Harbour
-    "stop-5:p": { kind: "unverified", reason: "too-few-places" },
-    // Coffee on Plapouta
+    // Grilled Fish by the Port
+    "stop-5:p": {
+      kind: "verified",
+      by: "area",
+      lat: 37.5656,
+      lng: 22.8029,
+      placesAround: 16,
+      source: "geoapify",
+    },
+    // Tea and Coffee on Vasileos Konstantinou
     "stop-0:a1": {
       kind: "verified",
       by: "area",
       lat: 37.5668,
-      lng: 22.803,
-      placesAround: 7,
+      lng: 22.8042,
+      placesAround: 10,
       source: "geoapify",
     },
-    // Coffee on Vasileos Konstantinou
-    "stop-0:a2": { kind: "unverified", reason: "too-few-places" },
-    // Akronafplia
-    "stop-1:a1": {
-      kind: "verified",
-      by: "name",
-      lat: 37.56431,
-      lng: 22.79544,
-      providerId:
-        "5124eeb1f4a1cb3640592367614f3bc84240c0020192030b416b726f6e6166706c6961e2031767656f6e616d65733a76656e75653a3132353031303436",
-      source: "geoapify",
-    },
-    // Bourtzi Boat Trip from the Harbour
-    "stop-1:a2": { kind: "unverified", reason: "no-match" },
-    // Meze on Papanikolaou
-    "stop-2:a1": {
+    // Coffee and Sweets on Amalias
+    "stop-0:a2": {
       kind: "verified",
       by: "area",
-      lat: 37.5665,
-      lng: 22.8055,
-      placesAround: 9,
-      source: "geoapify",
-    },
-    // Gyros on Amalias
-    "stop-2:a2": {
-      kind: "verified",
-      by: "area",
-      lat: 37.5675,
-      lng: 22.8072,
+      lat: 37.5679,
+      lng: 22.8036,
       placesAround: 5,
       source: "geoapify",
     },
-    // Church of Agios Nikolaos
-    "stop-3:a1": { kind: "unverified", reason: "no-match" },
-    // Philhellenes Square
-    "stop-3:a2": { kind: "unverified", reason: "no-match" },
-    // Mezedes on Kotsonopoulou
-    "stop-5:a1": {
+    // Pefkakia Pine Path
+    "stop-1:a1": { kind: "unverified", reason: "no-match" },
+    // Arvanitia Beach Cafe Strip
+    "stop-1:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 37.5645,
+      lng: 22.8065,
+      placesAround: 5,
+      source: "geoapify",
+    },
+    // Souvlaki on Papanikolaou
+    "stop-2:a1": {
       kind: "verified",
       by: "area",
       lat: 37.5672,
-      lng: 22.8042,
-      placesAround: 9,
+      lng: 22.8029,
+      placesAround: 16,
       source: "geoapify",
     },
-    // Bars on Staikopoulou
-    "stop-5:a2": { kind: "unverified", reason: "too-few-places" },
+    // Taverna Tables on Bouboulinas
+    "stop-2:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 37.5645,
+      lng: 22.8041,
+      placesAround: 8,
+      source: "geoapify",
+    },
+    // Panagia Church
+    "stop-3:a1": { kind: "unverified", reason: "no-match" },
+    // Plapouta Steps
+    "stop-3:a2": { kind: "unverified", reason: "no-match" },
+    // Karathona Beach Path
+    "stop-4:a1": { kind: "unverified", reason: "no-match" },
+    // Cafe Tables on Plateia Trion Navarchon
+    "stop-4:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 37.5655,
+      lng: 22.8017,
+      placesAround: 8,
+      source: "geoapify",
+    },
+    // Meze on Vasilissis Olgas
+    "stop-5:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 37.566,
+      lng: 22.8038,
+      placesAround: 11,
+      source: "geoapify",
+    },
+    // Taverna Tables on Bouboulinas
+    "stop-5:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 37.5645,
+      lng: 22.8041,
+      placesAround: 8,
+      source: "geoapify",
+    },
   },
   // christmas, generation 9f1d6825-da80-4ad0-a088-425d74714333, 2026-12-20
   Paris: {
@@ -1610,143 +1670,139 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
       source: "geoapify",
     },
   },
-  // christmas, generation f7110632-9633-41be-8fa0-682d5074ff91, 2026-12-20
+  // christmas-closures, generation b2156d17-2970-4def-bffe-42cafde4dcfa, 2026-12-20
   Amsterdam: {
-    // Coffee on Westerstraat
+    // Coffee on Prinsengracht
     "stop-0:p": {
       kind: "verified",
       by: "area",
-      lat: 52.3776,
-      lng: 4.8826,
-      placesAround: 9,
+      lat: 52.3745,
+      lng: 4.8838,
+      placesAround: 10,
       source: "geoapify",
     },
-    // Prinsengracht canal walk
-    "stop-1:p": {
+    // Jordaan lanes
+    "stop-1:p": { kind: "unverified", reason: "no-match" },
+    // Soup and sandwiches in the Nine Streets
+    "stop-2:p": {
       kind: "verified",
-      by: "name",
-      lat: 52.3780946,
-      lng: 4.8861889,
-      providerId:
-        "5117505e1a758b134059a8e5626765304a40f00102f9019b9bfc4d00000000c0020192030d5072696e73656e677261636874e203226f70656e7374726565746d61703a76656e75653a7761792f31333038343030353339",
+      by: "area",
+      lat: 52.3698,
+      lng: 4.8885,
+      placesAround: 20,
       source: "geoapify",
     },
     // Begijnhof
-    "stop-2:p": { kind: "unverified", reason: "no-match" },
-    // Soup and pancakes on the Spui
-    "stop-3:p": {
-      kind: "verified",
-      by: "area",
-      lat: 52.3688,
-      lng: 4.8893,
-      placesAround: 20,
-      source: "geoapify",
-    },
-    // Vondelpark
-    "stop-4:p": {
-      kind: "verified",
-      by: "name",
-      lat: 52.358334,
-      lng: 4.8686242,
-      providerId:
-        "51810e4e9f7879134059be8575e3dd2d4a40f00102f901e7bda10900000000c0020192030a566f6e64656c7061726b",
-      source: "geoapify",
-    },
-    // Dinner along Albert Cuypstraat
+    "stop-3:p": { kind: "unverified", reason: "no-match" },
+    // Herengracht canal walk
+    "stop-4:p": { kind: "unverified", reason: "no-match" },
+    // Stamppot on Reestraat
     "stop-5:p": {
       kind: "verified",
       by: "area",
-      lat: 52.356,
-      lng: 4.8947,
+      lat: 52.3711,
+      lng: 4.8872,
       placesAround: 20,
       source: "geoapify",
     },
-    // Sarphatipark
+    // Westerkerk and the Prinsengracht by night
     "stop-6:p": {
       kind: "verified",
       by: "name",
-      lat: 52.3543751,
-      lng: 4.8963881,
+      lat: 52.372828,
+      lng: 4.882692,
       providerId:
-        "51251818c3e6951340592482cc295c2d4a40f00102f901ee60600000000000c0020192030c53617270686174697061726b",
+        "5169c36169e0871340593c84f1d3b82f4a40c0020492030d5072696e73656e677261636874e203256f70656e7374726565746d61703a7374726565743a706f6c796c696e653a33323636373237",
       source: "geoapify",
     },
-    // Tea on Egelantiersgracht
+    // Coffee on Egelantiersgracht
     "stop-0:a1": {
       kind: "verified",
       by: "area",
-      lat: 52.379,
-      lng: 4.8803,
-      placesAround: 4,
+      lat: 52.3763,
+      lng: 4.8808,
+      placesAround: 6,
       source: "geoapify",
     },
     // Coffee on Haarlemmerstraat
     "stop-0:a2": {
       kind: "verified",
       by: "area",
-      lat: 52.383,
-      lng: 4.89,
-      placesAround: 5,
+      lat: 52.3808,
+      lng: 4.8884,
+      placesAround: 10,
       source: "geoapify",
     },
-    // Egelantiersgracht
-    "stop-1:a1": {
-      kind: "verified",
-      by: "name",
-      lat: 52.376488,
-      lng: 4.8833116,
-      providerId:
-        "51b1b508d6828813405911ab3fc230304a40f00102f901de80700000000000c002049203114567656c616e7469657273677261636874",
-      source: "geoapify",
-    },
-    // Spui square
-    "stop-2:a2": { kind: "unverified", reason: "no-match" },
-    // Tea and cake on Singel
-    "stop-3:a1": {
+    // Negen Straatjes shopping lanes
+    "stop-1:a2": { kind: "unverified", reason: "no-match" },
+    // Soup on Prinsengracht near Berenstraat
+    "stop-2:a1": {
       kind: "verified",
       by: "area",
-      lat: 52.3703,
-      lng: 4.8909,
+      lat: 52.3718,
+      lng: 4.8851,
       placesAround: 20,
       source: "geoapify",
     },
-    // Vondelkerk
+    // Cheese toasties on Reestraat
+    "stop-2:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 52.3711,
+      lng: 4.8872,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Westerkerk
+    "stop-3:a1": {
+      kind: "verified",
+      by: "name",
+      lat: 52.3745473,
+      lng: 4.8839863,
+      providerId:
+        "51bc7262b433891340590e277a2af12f4a40f00102f90189c0e90500000000c0020192030a5765737465726b65726b",
+      source: "geoapify",
+    },
+    // Spui square
+    "stop-3:a2": { kind: "unverified", reason: "no-match" },
+    // Keizersgracht quay
+    "stop-4:a1": {
+      kind: "verified",
+      by: "name",
+      lat: 52.373601,
+      lng: 4.885291,
+      providerId:
+        "51c5c551b9898a1340595f605628d22f4a40c0020492030d4b65697a657273677261636874e203256f70656e7374726565746d61703a7374726565743a706f6c796c696e653a33323636373934",
+      source: "geoapify",
+    },
+    // Reguliersgracht and Thorbeckeplein
     "stop-4:a2": { kind: "unverified", reason: "no-match" },
-    // Pancakes on Sarphatistraat
+    // Pea soup on Prinsengracht
     "stop-5:a1": {
       kind: "verified",
       by: "area",
-      lat: 52.3569,
-      lng: 4.905,
-      placesAround: 12,
+      lat: 52.3745,
+      lng: 4.8838,
+      placesAround: 20,
       source: "geoapify",
     },
-    // Bars along Ceintuurbaan
+    // Pancakes on Leidsestraat
     "stop-5:a2": {
       kind: "verified",
       by: "area",
-      lat: 52.355,
-      lng: 4.892,
-      placesAround: 17,
+      lat: 52.3665,
+      lng: 4.8875,
+      placesAround: 20,
       source: "geoapify",
     },
-    // Hot chocolate on Sarphatipark
+    // Prinsengracht quay near Westerkerk
     "stop-6:a1": {
       kind: "verified",
-      by: "area",
-      lat: 52.354,
-      lng: 4.8975,
-      placesAround: 4,
-      source: "geoapify",
-    },
-    // Ceintuurbaan
-    "stop-6:a2": {
-      kind: "verified",
       by: "name",
-      lat: 52.3528984,
-      lng: 4.8911514,
+      lat: 52.372828,
+      lng: 4.882692,
       providerId:
-        "5172231bfe8990134059c66757c62b2d4a40f00102f901d0829c2800000000c0020492030c4365696e747575726261616e",
+        "5169c36169e0871340593c84f1d3b82f4a40c0020492030d5072696e73656e677261636874e203256f70656e7374726565746d61703a7374726565743a706f6c796c696e653a33323636373237",
       source: "geoapify",
     },
   },
@@ -2127,116 +2183,78 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
       source: "geoapify",
     },
   },
-  // christmas, generation 14dcbf09-31c6-4e56-b86a-6733d51de031, 2026-12-19
+  // christmas-closures, generation 9cd1a6db-6eab-4699-b624-9a4459bfc99c, 2026-12-19
   London: {
-    // Coffee on Park Street
+    // Coffee on Neal Street
     "stop-0:p": {
       kind: "verified",
       by: "area",
-      lat: 51.5052,
-      lng: -0.0925,
-      placesAround: 15,
+      lat: 51.5145,
+      lng: -0.1247,
+      placesAround: 20,
       source: "geoapify",
     },
-    // Borough Market
+    // Victoria Embankment Gardens
     "stop-1:p": {
       kind: "verified",
       by: "name",
-      lat: 51.5055815,
-      lng: -0.0901984,
+      lat: 51.508777,
+      lng: -0.12085,
       providerId:
-        "516fca260a3e17b7bf5937fb03e5b6c04940f00102f9012085720100000000c0020192030e426f726f756768204d61726b6574",
+        "51c7bab88d06f0bebf597ffacf9a1fc14940f00102f90193e9400000000000c0020192031b566963746f72696120456d62616e6b6d656e742047617264656e73e2031f6f70656e7374726565746d61703a76656e75653a7761792f34323534303939",
       source: "geoapify",
     },
-    // South Bank riverside walk
+    // South Bank Walk
     "stop-2:p": { kind: "unverified", reason: "no-match" },
-    // Pub lunch around Waterloo Bridge
+    // Pub Lunch around Covent Garden
     "stop-3:p": {
       kind: "verified",
       by: "area",
-      lat: 51.5062,
-      lng: -0.1148,
+      lat: 51.5128,
+      lng: -0.1226,
       placesAround: 20,
       source: "geoapify",
     },
-    // Covent Garden Piazza
-    "stop-4:p": {
-      kind: "verified",
-      by: "name",
-      lat: 51.511892,
-      lng: -0.121613,
-      providerId:
-        "5102b9c4910722bfbf59c28a53ad85c14940f00101f901f0cb640000000000c00201920314436f76656e742047617264656e205069617a7a61e203246f70656e7374726565746d61703a76656e75653a72656c6174696f6e2f36363035383038",
-      source: "geoapify",
-    },
-    // Seven Dials
+    // Soho Streets
+    "stop-4:p": { kind: "unverified", reason: "no-match" },
+    // Pasta near Seven Dials
     "stop-5:p": {
       kind: "verified",
-      by: "name",
-      lat: 51.5137861,
-      lng: -0.127096,
-      providerId:
-        "51c4e8b985ae44c0bf59d75130bec3c14940f00102f9018156952b00000000c0020492030b536576656e204469616c73",
+      by: "area",
+      lat: 51.5137,
+      lng: -0.1273,
+      placesAround: 20,
       source: "geoapify",
     },
-    // Dumplings along Lisle Street
+    // Beer along Monmouth Street
     "stop-6:p": {
       kind: "verified",
       by: "area",
-      lat: 51.5114,
-      lng: -0.1307,
+      lat: 51.5143,
+      lng: -0.1263,
       placesAround: 20,
       source: "geoapify",
     },
-    // Pints around Soho Square
-    "stop-7:p": {
-      kind: "verified",
-      by: "area",
-      lat: 51.5154,
-      lng: -0.1322,
-      placesAround: 20,
-      source: "geoapify",
-    },
-    // Southwark Cathedral
+    // Coffee on Shorts Gardens
     "stop-0:a1": {
       kind: "verified",
-      by: "name",
-      lat: 51.5061578,
-      lng: -0.0896822,
-      providerId:
-        "51658808a469f5b6bf59c2ce5ec7c9c04940f00102f901f5e4422700000000c00201920313536f7574687761726b2043617468656472616c",
+      by: "area",
+      lat: 51.5143,
+      lng: -0.1243,
+      placesAround: 20,
       source: "geoapify",
     },
-    // Southwark Cathedral
-    "stop-1:a1": {
-      kind: "verified",
-      by: "name",
-      lat: 51.5061578,
-      lng: -0.0896822,
-      providerId:
-        "51658808a469f5b6bf59c2ce5ec7c9c04940f00102f901f5e4422700000000c00201920313536f7574687761726b2043617468656472616c",
-      source: "geoapify",
-    },
-    // Tea on the Strand
-    "stop-3:a1": {
+    // Coffee around Covent Garden Piazza
+    "stop-0:a2": {
       kind: "verified",
       by: "area",
-      lat: 51.5102,
-      lng: -0.1187,
-      placesAround: 11,
-      source: "geoapify",
-    },
-    // Street food on Southbank Centre Square
-    "stop-3:a2": {
-      kind: "verified",
-      by: "area",
-      lat: 51.5058,
-      lng: -0.1163,
+      lat: 51.5117,
+      lng: -0.1226,
       placesAround: 20,
       source: "geoapify",
     },
     // St Martin-in-the-Fields
-    "stop-4:a1": {
+    "stop-1:a1": {
       kind: "verified",
       by: "name",
       lat: 51.508829,
@@ -2245,60 +2263,91 @@ export const CHRISTMAS_PLACE_CHECKS: Readonly<
         "51f2cf0ce2033bc0bf59d120054f21c14940f00102f90156f8d40100000000c002019203175374204d617274696e2d696e2d7468652d4669656c6473e203206f70656e7374726565746d61703a76656e75653a7761792f3330373334343232",
       source: "geoapify",
     },
-    // Shops along Neal Street
-    "stop-4:a2": { kind: "unverified", reason: "no-match" },
-    // Neal's Yard
-    "stop-5:a1": {
+    // Trafalgar Square
+    "stop-1:a2": {
       kind: "verified",
       by: "name",
-      lat: 51.5144267,
-      lng: -0.1263892,
+      lat: 51.508029,
+      lng: -0.128019,
       providerId:
-        "5139a74874852dc0bf593858eebbd8c14940f00102f90150a7700a00000000c0020492030b4e65616c27732059617264",
+        "51bc202235ed62c0bf59b535221807c14940c0020492031054726166616c67617220537175617265e203256f70656e7374726565746d61703a7374726565743a706f6c796c696e653a34313839393336",
       source: "geoapify",
     },
-    // Pubs around Seven Dials
-    "stop-5:a2": {
+    // Victoria Embankment
+    "stop-2:a1": {
       kind: "verified",
-      by: "area",
-      lat: 51.5139,
-      lng: -0.1269,
-      placesAround: 20,
+      by: "name",
+      lat: 51.5084466,
+      lng: -0.1207703,
+      providerId:
+        "51f0fed368cdeabebf59966137c714c14940f00102f90184ab582e00000000c00204920313566963746f72696120456d62616e6b6d656e74",
       source: "geoapify",
     },
-    // Noodles on Gerrard Street
-    "stop-6:a1": {
-      kind: "verified",
-      by: "area",
-      lat: 51.5118,
-      lng: -0.1316,
-      placesAround: 20,
-      source: "geoapify",
-    },
-    // Street food on Brewer Street
-    "stop-6:a2": {
-      kind: "verified",
-      by: "area",
-      lat: 51.5115,
-      lng: -0.1355,
-      placesAround: 20,
-      source: "geoapify",
-    },
-    // Wine along Greek Street
-    "stop-7:a1": {
+    // Southbank Centre Riverside
+    "stop-2:a2": { kind: "unverified", reason: "no-match" },
+    // Lunch on Neal's Yard
+    "stop-3:a1": {
       kind: "verified",
       by: "area",
       lat: 51.5143,
-      lng: -0.1312,
+      lng: -0.1263,
       placesAround: 20,
       source: "geoapify",
     },
-    // Pubs on Old Compton Street
-    "stop-7:a2": {
+    // Pub Lunch around Seven Dials
+    "stop-3:a2": {
       kind: "verified",
       by: "area",
-      lat: 51.5131,
-      lng: -0.1313,
+      lat: 51.5137,
+      lng: -0.1273,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Soho Square
+    "stop-4:a1": { kind: "unverified", reason: "no-match" },
+    // Old Compton Street
+    "stop-4:a2": {
+      kind: "verified",
+      by: "name",
+      lat: 51.5138601,
+      lng: -0.1295465,
+      providerId:
+        "5180d767cefa94c0bf59121cf22ac6c14940f00102f9015f173e5800000000c002049203124f6c6420436f6d70746f6e20537472656574",
+      source: "geoapify",
+    },
+    // Dinner around Neal's Yard
+    "stop-5:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 51.5143,
+      lng: -0.1263,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Dinner on Upper St Martin's Lane
+    "stop-5:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 51.513,
+      lng: -0.1275,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Wine on Earlham Street
+    "stop-6:a1": {
+      kind: "verified",
+      by: "area",
+      lat: 51.5142,
+      lng: -0.1275,
+      placesAround: 20,
+      source: "geoapify",
+    },
+    // Drinks around Leicester Square
+    "stop-6:a2": {
+      kind: "verified",
+      by: "area",
+      lat: 51.5103,
+      lng: -0.1282,
       placesAround: 20,
       source: "geoapify",
     },

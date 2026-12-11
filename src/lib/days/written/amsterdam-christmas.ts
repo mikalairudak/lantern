@@ -3,9 +3,9 @@ import { AMSTERDAM_REQUEST } from "./city-days";
 
 /**
  * Amsterdam's Christmas season, as claude-sonnet-5-5 wrote it on 2026-12-11 under day-v11 with the
- * christmas rule (`EVAL_DAY_RULE`), for its own address, from 19 December to 6 January (generation
- * f7110632-9633-41be-8fa0-682d5074ff91). Kept as written, so the address opens a day the product
- * really wrote, slips and all; the normalizer repairs what it repairs for any live day.
+ * christmas-closures rule (`EVAL_DAY_RULE`), for its own address, from 19 December to 6 January
+ * (generation b2156d17-2970-4def-bffe-42cafde4dcfa). Kept as written, so the address opens a day
+ * the product really wrote, slips and all; the normalizer repairs what it repairs for any live day.
  */
 export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
   request: { ...AMSTERDAM_REQUEST, date: "2026-12-20" },
@@ -17,210 +17,214 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
       end: "evening",
       company: null,
     },
-    dek: "A slow Sunday that starts with coffee on the Jordaan's canals, crosses the Singel to the Begijnhof and the Spui, circles the Vondelpark pond after lunch, and ends with an early dinner in the Pijp.",
+    dek: "A slow Sunday in the western canal belt: coffee along the Prinsengracht, a walk through the Jordaan's lanes, the Begijnhof courtyard, and an early dinner in the Nine Streets before an evening along the Herengracht.",
     stops: [
       {
         startTime: "10:00",
         durationMinutes: 60,
         place: {
-          name: "Coffee on Westerstraat",
+          name: "Coffee on Prinsengracht",
           kind: "coffee",
           neighborhood: "Jordaan",
           coordinates: {
-            lat: 52.3776,
-            lng: 4.8826,
+            lat: 52.3745,
+            lng: 4.8838,
           },
           sensory: {
             energy: "calm",
             acoustic: "murmur",
-            crowd: "sparse",
-            texture: "Bicycle bells, cups on saucers, a slow Sunday street.",
+            crowd: "steady",
+            texture:
+              "Bicycle bells on the quay, cups clinking behind steamed windows, a slow Sunday queue.",
           },
           light: {
-            exposure: "open",
+            exposure: "covered",
             orientation: "none",
             bestWindow: "morning",
-            note: "The street runs between low brick houses, so the morning sun reaches the pavement tables only in strips.",
+            note: "Low winter sun reaches the canal side of the street by mid-morning; the far side stays in shade until later.",
           },
           summary:
-            "Mid-morning is when the Jordaan's coffee corners fill with people reading, and the street is still quiet enough to take a table. Coffee, apple pie and toasted sandwiches are what most places pour and serve here at this hour.",
-          aesthetic: ["brick", "painted wood", "canal-house"],
+            "On a Sunday the street fills slowly, so ten o'clock is an easy time to get a table with the children. Expect coffee, hot chocolate and apple pie, the usual winter order along the canal.",
+          aesthetic: ["brick canal houses", "dark timber"],
         },
-        dependsOn: ["start"],
+        dependsOn: ["start", "company"],
       },
       {
         startTime: "11:15",
-        durationMinutes: 60,
+        durationMinutes: 90,
         place: {
-          name: "Prinsengracht canal walk",
+          name: "Jordaan lanes",
           kind: "walk",
           neighborhood: "Jordaan",
           coordinates: {
-            lat: 52.3791,
-            lng: 4.8838,
+            lat: 52.3733,
+            lng: 4.8832,
           },
           sensory: {
             energy: "calm",
             acoustic: "hushed",
             crowd: "sparse",
-            texture: "Water lapping at moored boats, bicycles on cobbles, few voices.",
+            texture:
+              "Narrow lanes, bike chains ticking past, small courtyards and the occasional church bell.",
           },
           light: {
             exposure: "open",
             orientation: "none",
-            bestWindow: "morning",
-            note: "Low winter sun slants along the water and lights the house fronts on one side of the canal at a time.",
+            bestWindow: "midday",
+            note: "The lanes are narrow, so direct sun only reaches the cobbles around midday; before and after, the light is soft and even.",
           },
           summary:
-            "Walk the canal south past the Westerkerk, where the houseboats and tall narrow facades sit close to the water. Late morning on a Sunday the towpath is nearly empty, so a family can walk side by side.",
-          aesthetic: ["brick", "dark water", "canal-house"],
+            "A loop through the quiet side streets between Prinsengracht and Egelantiersgracht, where Sunday means few people and lit windows with trees and lights in them. Easy for children and slow enough to stop at the bridges.",
+          aesthetic: ["brick facades", "canal bridges"],
         },
         dependsOn: ["travel", "company"],
       },
       {
-        startTime: "12:30",
+        startTime: "13:00",
+        durationMinutes: 60,
+        place: {
+          name: "Soup and sandwiches in the Nine Streets",
+          kind: "food",
+          neighborhood: "De Negen Straatjes",
+          coordinates: {
+            lat: 52.3698,
+            lng: 4.8885,
+          },
+          sensory: {
+            energy: "balanced",
+            acoustic: "chatter",
+            crowd: "busy",
+            texture: "Steamed windows, warm bread, coats piled on chairbacks.",
+          },
+          light: {
+            exposure: "interior",
+            orientation: "none",
+            bestWindow: "none",
+            note: "Rooms are lit from inside at this hour, so the light is the same whichever table you get.",
+          },
+          summary:
+            "Lunchtime on the cross streets between the canals brings soup, bread and cheese toasties, the plain warm food the city eats in December. Go at one, before the Sunday crowd fills the tables.",
+          aesthetic: ["warm timber", "brick"],
+        },
+        dependsOn: ["travel", "company"],
+      },
+      {
+        startTime: "14:30",
         durationMinutes: 45,
         place: {
           name: "Begijnhof",
           kind: "garden",
           neighborhood: "Centrum",
           coordinates: {
-            lat: 52.3694,
-            lng: 4.8897,
+            lat: 52.3695,
+            lng: 4.8899,
           },
           sensory: {
             energy: "reflective",
             acoustic: "silent",
             crowd: "sparse",
-            texture: "Footsteps on stone, a closed courtyard, almost no sound from the street.",
+            texture:
+              "A closed courtyard, gravel underfoot, almost no sound once the gate shuts behind you.",
           },
           light: {
             exposure: "open",
             orientation: "none",
-            bestWindow: "midday",
-            note: "The courtyard is small and ringed by houses, so the winter sun reaches the lawn only around midday.",
+            bestWindow: "afternoon",
+            note: "The sun sits low over the roofs in the afternoon and lights the upper walls while the lawn stays in shade.",
           },
           summary:
-            "A walled courtyard of small houses around a lawn, a few steps from the Spui and a world away from it. Midday is when the sun reaches the grass, and the residents' doors stay shut, so keep your voices low.",
-          aesthetic: ["brick", "lawn", "gabled facades"],
-        },
-        dependsOn: ["travel"],
-      },
-      {
-        startTime: "13:45",
-        durationMinutes: 75,
-        place: {
-          name: "Soup and pancakes on the Spui",
-          kind: "food",
-          neighborhood: "Centrum",
-          coordinates: {
-            lat: 52.3688,
-            lng: 4.8893,
-          },
-          sensory: {
-            energy: "balanced",
-            acoustic: "chatter",
-            crowd: "steady",
-            texture: "Cutlery, a steady hum from the square, steamed windows.",
-          },
-          light: {
-            exposure: "interior",
-            orientation: "none",
-            bestWindow: "none",
-            note: "Windows face the square, so the room is lit by a flat grey daylight that changes little through the afternoon.",
-          },
-          summary:
-            "Early afternoon is when families sit down for lunch around the Spui, and the kitchens here serve pea soup, pancakes and sandwiches. The cafés keep their kitchens open through the afternoon, so there is no rush.",
-          aesthetic: ["warm wood", "brick"],
+            "The courtyard is open every day and costs nothing, and a Sunday afternoon is quiet inside the gate after the noise of the street. Read the signs at the entrance and keep voices low.",
+          aesthetic: ["brick almshouses", "lawn"],
         },
         dependsOn: ["company"],
       },
       {
-        startTime: "15:15",
-        durationMinutes: 90,
+        startTime: "15:45",
+        durationMinutes: 75,
         place: {
-          name: "Vondelpark",
-          kind: "garden",
-          neighborhood: "Oud-Zuid",
+          name: "Herengracht canal walk",
+          kind: "walk",
+          neighborhood: "Grachtengordel",
           coordinates: {
-            lat: 52.3579,
-            lng: 4.8686,
-          },
-          sensory: {
-            energy: "calm",
-            acoustic: "murmur",
-            crowd: "steady",
-            texture: "Gravel paths, ducks on the pond, children on scooters.",
-          },
-          light: {
-            exposure: "dappled",
-            orientation: "none",
-            bestWindow: "afternoon",
-            note: "The sun sits low in the afternoon and comes through bare branches, throwing long shadows across the paths and the water.",
-          },
-          summary:
-            "A flat loop around the pond and the long lawns, with room for children to run. The afternoon is when families fill the paths, and the low light turns the bare trees and the water gold before the day starts to fade.",
-          aesthetic: ["bare trees", "gravel", "pond"],
-        },
-        dependsOn: ["travel", "company"],
-      },
-      {
-        startTime: "17:00",
-        durationMinutes: 90,
-        place: {
-          name: "Dinner along Albert Cuypstraat",
-          kind: "food",
-          neighborhood: "De Pijp",
-          coordinates: {
-            lat: 52.356,
-            lng: 4.8947,
-          },
-          sensory: {
-            energy: "lively",
-            acoustic: "chatter",
-            crowd: "busy",
-            texture: "Plates, voices, and shutters coming down on the market stalls.",
-          },
-          light: {
-            exposure: "interior",
-            orientation: "none",
-            bestWindow: "after-dark",
-            note: "The market stalls are packed away by evening, and the restaurant windows throw yellow light onto the street.",
-          },
-          summary:
-            "The market stalls are closing and the kitchens along the street open for dinner, so five o'clock is early but easy to seat a family. The street's restaurants serve Surinamese rotis, Indonesian rijsttafel and Dutch stews.",
-          aesthetic: ["brick", "warm lamps"],
-        },
-        dependsOn: ["dinner", "company"],
-      },
-      {
-        startTime: "18:45",
-        durationMinutes: 45,
-        place: {
-          name: "Sarphatipark",
-          kind: "garden",
-          neighborhood: "De Pijp",
-          coordinates: {
-            lat: 52.3535,
-            lng: 4.8962,
+            lat: 52.3703,
+            lng: 4.8918,
           },
           sensory: {
             energy: "calm",
             acoustic: "hushed",
             crowd: "sparse",
-            texture: "Wet gravel, a few dog walkers, the pond almost still.",
+            texture:
+              "Wide quay, bare trees, bicycles leaning on railings, water slapping the stone.",
+          },
+          light: {
+            exposure: "open",
+            orientation: "none",
+            bestWindow: "sunset",
+            note: "The canal is wide, so the sky stays open overhead and the colour in it changes quickly as the day closes.",
+          },
+          summary:
+            "The wide stretch of the Herengracht gives a long straight walk with room for the children to run ahead. In the late afternoon the house windows start to light up one by one, and you can look into the rooms as you pass.",
+          aesthetic: ["canal houses", "bare trees"],
+        },
+        dependsOn: ["travel", "end"],
+      },
+      {
+        startTime: "17:15",
+        durationMinutes: 90,
+        place: {
+          name: "Stamppot on Reestraat",
+          kind: "food",
+          neighborhood: "De Negen Straatjes",
+          coordinates: {
+            lat: 52.3711,
+            lng: 4.8872,
+          },
+          sensory: {
+            energy: "balanced",
+            acoustic: "murmur",
+            crowd: "steady",
+            texture: "Wooden tables, candles in jars, plates arriving hot and heavy.",
+          },
+          light: {
+            exposure: "interior",
+            orientation: "none",
+            bestWindow: "after-dark",
+            note: "By this hour it is lamplight and candles in the rooms, warm and low.",
+          },
+          summary:
+            "Dinner at five fits a family and an early night. The street serves stamppot, pea soup and sausage, the heavy Dutch winter plates that suit a cold evening, and the rooms are quiet enough to talk.",
+          aesthetic: ["candlelight", "dark timber"],
+        },
+        dependsOn: ["dinner", "end", "company"],
+      },
+      {
+        startTime: "18:45",
+        durationMinutes: 45,
+        place: {
+          name: "Westerkerk and the Prinsengracht by night",
+          kind: "walk",
+          neighborhood: "Jordaan",
+          coordinates: {
+            lat: 52.3747,
+            lng: 4.884,
+          },
+          sensory: {
+            energy: "calm",
+            acoustic: "hushed",
+            crowd: "sparse",
+            texture: "Lit bridges, bells from the tower, wet cobbles and almost no traffic.",
           },
           light: {
             exposure: "open",
             orientation: "none",
             bestWindow: "after-dark",
-            note: "Once the sky has gone dark, the park paths are lit by a few lamps and the surrounding windows.",
+            note: "After dark the bridges and house fronts are lit from below and the canal doubles them in the water.",
           },
           summary:
-            "A short, quiet loop around the pond after dinner, before heading home. The paths are lit and nearly empty at this hour, which suits a family walking off a meal.",
-          aesthetic: ["bare trees", "gravel", "pond"],
+            "End where the day began, with the canal side lit for the evening. The walk back along the water is short, flat and quiet on a Sunday, and the tower bell is the last sound before the hotel.",
+          aesthetic: ["lit bridges", "brick"],
         },
-        dependsOn: ["end", "travel"],
+        dependsOn: ["travel", "end"],
       },
     ],
     alternatives: [
@@ -228,56 +232,56 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 0,
         options: [
           {
-            name: "Tea on Egelantiersgracht",
+            name: "Coffee on Egelantiersgracht",
             kind: "coffee",
             neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.379,
-              lng: 4.8803,
+              lat: 52.3763,
+              lng: 4.8808,
             },
             sensory: {
               energy: "reflective",
               acoustic: "hushed",
-              crowd: "empty",
-              texture: "Kettles, low voices, canal water outside the window.",
+              crowd: "sparse",
+              texture: "A short canal with few bikes, quiet cups and low voices.",
             },
             light: {
-              exposure: "interior",
+              exposure: "covered",
               orientation: "none",
               bestWindow: "morning",
-              note: "The windows face the canal, so the morning light reflects off the water onto the ceiling.",
+              note: "The short canal catches the low sun late in the morning and stays calm and even until then.",
             },
             summary:
-              "A few doors along the canal serve tea and toast to people who are in no hurry. Sunday mid-morning is the quietest hour here.",
-            aesthetic: ["dark wood", "canal-house"],
+              "A quieter canal a few minutes away, where Sunday coffee comes with a seat by the window and almost no queue.",
+            aesthetic: ["brick", "dark timber"],
             reason:
-              "The same Jordaan morning and coffee-house feel, but off the main street and quieter, trading the Westerstraat bustle for a canal-side table.",
+              "Same neighbourhood and the same coffee and pastries, but a shorter street with far fewer people.",
           },
           {
             name: "Coffee on Haarlemmerstraat",
             kind: "coffee",
             neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.383,
-              lng: 4.89,
+              lat: 52.3808,
+              lng: 4.8884,
             },
             sensory: {
               energy: "lively",
               acoustic: "chatter",
               crowd: "busy",
-              texture: "Espresso machines, shop doors, a steady stream of walkers.",
+              texture: "Shop windows lit early, trams passing, a steady Sunday crowd.",
             },
             light: {
-              exposure: "open",
+              exposure: "covered",
               orientation: "none",
               bestWindow: "morning",
-              note: "A wider street lets in more morning light, and the pavement tables catch it first.",
+              note: "A straight street with the sun low at the end of it, so the light comes in flat and bright through the windows.",
             },
             summary:
-              "A longer, busier street of bakeries and coffee counters where Sunday brunch crowds gather by mid-morning. Coffee, pastries and eggs are the order here.",
-            aesthetic: ["brick", "glass shopfronts"],
+              "A longer street of coffee and baked things with more people and more noise, good if the children want to watch the crowd.",
+            aesthetic: ["brick facades", "shopfronts"],
             reason:
-              "The same coffee and pastry morning a short walk east, trading the quiet corner for a livelier street.",
+              "Same coffee and pastries, a few minutes' walk away, with a busier street and more going on.",
           },
         ],
       },
@@ -285,56 +289,56 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 1,
         options: [
           {
-            name: "Egelantiersgracht",
-            kind: "walk",
+            name: "Noorderkerk square",
+            kind: "garden",
             neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.3787,
-              lng: 4.8815,
+              lat: 52.3808,
+              lng: 4.8884,
             },
             sensory: {
               energy: "reflective",
-              acoustic: "silent",
-              crowd: "empty",
-              texture: "Still water, a lone cyclist, shuttered doorways.",
-            },
-            light: {
-              exposure: "open",
-              orientation: "none",
-              bestWindow: "morning",
-              note: "The canal is narrow, so the sun reaches only the upper facades until late morning.",
-            },
-            summary:
-              "One of the narrowest and calmest canals in the quarter, with houseboats and almost no through traffic on a Sunday.",
-            aesthetic: ["brick", "dark water"],
-            reason:
-              "The same canal walk through the Jordaan, on a narrower and emptier canal, trading the Westerkerk view for silence.",
-          },
-          {
-            name: "Leidsestraat",
-            kind: "walk",
-            neighborhood: "Centrum",
-            coordinates: {
-              lat: 52.3668,
-              lng: 4.89,
-            },
-            sensory: {
-              energy: "social",
-              acoustic: "loud",
-              crowd: "packed",
-              texture: "Trams, shop doors, crowds on the pavement.",
+              acoustic: "hushed",
+              crowd: "sparse",
+              texture: "An open square, a church wall, pigeons and the odd bicycle.",
             },
             light: {
               exposure: "open",
               orientation: "none",
               bestWindow: "midday",
-              note: "The street is wide and the shop lights stay on all day, so the light is the same from morning to afternoon.",
+              note: "The square is open to the sky, so the low sun reaches the paving through the middle of the day.",
             },
             summary:
-              "A busy shopping street of lit windows and tram bells, a few minutes from the canals. The Sunday crowd is thickest here from midday.",
-            aesthetic: ["glass", "brick"],
+              "A single open square at the top of the Jordaan, quieter than the lanes and good for a short stop with the children.",
+            aesthetic: ["brick church", "cobbles"],
             reason:
-              "A walk in the same part of town, trading the canal's calm for a crowd, trams and lit shop windows.",
+              "Same neighbourhood and the same slow walking pace, but one still square instead of a loop of lanes.",
+          },
+          {
+            name: "Negen Straatjes shopping lanes",
+            kind: "walk",
+            neighborhood: "De Negen Straatjes",
+            coordinates: {
+              lat: 52.3703,
+              lng: 4.8858,
+            },
+            sensory: {
+              energy: "lively",
+              acoustic: "chatter",
+              crowd: "busy",
+              texture: "Lit windows, bicycles on every rail, voices along the pavement.",
+            },
+            light: {
+              exposure: "open",
+              orientation: "none",
+              bestWindow: "midday",
+              note: "The short cross streets let the sun in only around midday, otherwise the light is even.",
+            },
+            summary:
+              "The cross streets between the canals are livelier on a Sunday, with window displays and more people to watch.",
+            aesthetic: ["brick facades", "shopfronts"],
+            reason:
+              "Same canal-belt streets and the same walking pace, with more people and more to look at.",
           },
         ],
       },
@@ -342,56 +346,56 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 2,
         options: [
           {
-            name: "Oude Kerk",
-            kind: "sacred",
-            neighborhood: "Centrum",
+            name: "Soup on Prinsengracht near Berenstraat",
+            kind: "food",
+            neighborhood: "De Negen Straatjes",
             coordinates: {
-              lat: 52.3745,
-              lng: 4.8987,
+              lat: 52.3718,
+              lng: 4.8851,
             },
             sensory: {
-              energy: "reflective",
-              acoustic: "silent",
-              crowd: "sparse",
-              texture: "Stone floors, echoing footsteps, a low hum from the organ.",
+              energy: "calm",
+              acoustic: "murmur",
+              crowd: "steady",
+              texture: "Low voices, bowls and spoons, a quiet table by the canal.",
             },
             light: {
               exposure: "interior",
               orientation: "none",
-              bestWindow: "midday",
-              note: "Daylight comes through tall windows and moves slowly across the floor, so the nave is lightest around midday.",
+              bestWindow: "none",
+              note: "Rooms are lit from inside at midday, so the light does not change from table to table.",
             },
             summary:
-              "The city's oldest church is open on Sundays and stays quiet at midday, with a tall nave and a floor of worn gravestones.",
-            aesthetic: ["stone", "wood vaulting"],
+              "A calmer corner on the canal side for a warm lunch of soup and bread when the cross streets are full.",
+            aesthetic: ["brick", "warm timber"],
             reason:
-              "The same stillness as the courtyard, indoors and a little farther east, trading the lawn for a high nave.",
+              "The same soup and bread at the same hour, on the canal side where it is quieter.",
           },
           {
-            name: "Spui square",
-            kind: "walk",
-            neighborhood: "Centrum",
+            name: "Cheese toasties on Reestraat",
+            kind: "food",
+            neighborhood: "De Negen Straatjes",
             coordinates: {
-              lat: 52.3691,
-              lng: 4.8896,
+              lat: 52.3711,
+              lng: 4.8872,
             },
             sensory: {
               energy: "lively",
               acoustic: "chatter",
               crowd: "busy",
-              texture: "Trams, bicycles, voices and cafe terraces.",
+              texture: "Tight tables, steam on the glass, a queue at the counter.",
             },
             light: {
-              exposure: "open",
+              exposure: "interior",
               orientation: "none",
-              bestWindow: "midday",
-              note: "The square is open to the sky, so midday sun reaches the middle while the edges stay in shade.",
+              bestWindow: "none",
+              note: "Interior light all day, so the hour makes no difference to the room.",
             },
             summary:
-              "The open square just outside the Begijnhof gate, where Sunday walkers and cafe terraces gather around midday.",
-            aesthetic: ["cobbles", "brick"],
+              "A busier street of quick toasties and soup, with more noise and a faster turnover of tables.",
+            aesthetic: ["brick", "timber"],
             reason:
-              "The same corner of the centre, trading the courtyard's silence for the square's chatter.",
+              "The same plain warm lunch a few minutes away, with a louder street and quicker service.",
           },
         ],
       },
@@ -399,56 +403,56 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 3,
         options: [
           {
-            name: "Tea and cake on Singel",
-            kind: "coffee",
-            neighborhood: "Centrum",
+            name: "Westerkerk",
+            kind: "sacred",
+            neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.3703,
-              lng: 4.8909,
+              lat: 52.3752,
+              lng: 4.884,
             },
             sensory: {
-              energy: "calm",
-              acoustic: "murmur",
+              energy: "reflective",
+              acoustic: "silent",
               crowd: "sparse",
-              texture: "Teaspoons, low talk, canal water outside.",
+              texture: "Stone floor, long echo, low light from the high windows.",
             },
             light: {
               exposure: "interior",
               orientation: "none",
               bestWindow: "afternoon",
-              note: "Canal-facing windows bring in a soft, even light through the early afternoon.",
+              note: "Daylight comes in high through the windows and falls on the pews in the afternoon.",
             },
             summary:
-              "A quieter canal-side stretch for tea, cake and light sandwiches, a few minutes from the Spui.",
-            aesthetic: ["warm wood", "canal-house"],
+              "A church open to visitors on Sundays outside service times, quiet inside and tall enough to look up in.",
+            aesthetic: ["pale stone", "timber pews"],
             reason:
-              "The same lunch hour and setting near the Spui, trading the soup and pancakes for lighter tea-room fare in a calmer room.",
+              "Same stillness as the courtyard, indoors and out of the cold, though the space is larger and more echoing.",
           },
           {
-            name: "Food Hall in De Hallen",
-            kind: "food",
-            neighborhood: "Oud-West",
+            name: "Spui square",
+            kind: "walk",
+            neighborhood: "Centrum",
             coordinates: {
-              lat: 52.3668,
-              lng: 4.8683,
+              lat: 52.3686,
+              lng: 4.8899,
             },
             sensory: {
-              energy: "social",
-              acoustic: "loud",
+              energy: "lively",
+              acoustic: "chatter",
               crowd: "busy",
-              texture: "Clatter, many conversations, steam from open kitchens.",
+              texture: "Tram bells, voices at the cafe tables, people crossing the square.",
             },
             light: {
-              exposure: "covered",
+              exposure: "open",
               orientation: "none",
-              bestWindow: "none",
-              note: "A roofed hall lit the same all afternoon, so the hour makes little difference.",
+              bestWindow: "afternoon",
+              note: "An open square, so the low afternoon sun reaches most of the paving.",
             },
             summary:
-              "A covered food hall of small stalls, a short tram ride from the centre, open for lunch on Sundays.",
-            aesthetic: ["brick", "steel", "glass"],
+              "The square beside the Begijnhof gate is livelier, with trams, people and cafe tables outside.",
+            aesthetic: ["cobbles", "brick"],
             reason:
-              "A meal at the same hour, trading the cafe table for a lively hall where each family member can choose a different stall.",
+              "Right outside the Begijnhof gate, with the noise and movement the courtyard leaves out.",
           },
         ],
       },
@@ -456,56 +460,57 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 4,
         options: [
           {
-            name: "Museumplein",
+            name: "Keizersgracht quay",
             kind: "walk",
-            neighborhood: "Museumkwartier",
+            neighborhood: "Grachtengordel",
             coordinates: {
-              lat: 52.3567,
-              lng: 4.8812,
-            },
-            sensory: {
-              energy: "balanced",
-              acoustic: "murmur",
-              crowd: "steady",
-              texture: "Open lawn, voices, bicycle bells.",
-            },
-            light: {
-              exposure: "open",
-              orientation: "none",
-              bestWindow: "afternoon",
-              note: "An open square with no tall trees, so the low afternoon sun reaches the whole lawn.",
-            },
-            summary:
-              "An open lawn between the big museums, a short walk from the park, where families gather in the afternoon.",
-            aesthetic: ["lawn", "brick"],
-            reason:
-              "The same afternoon outdoors and next to Vondelpark, trading the pond's quiet for an open lawn and more people.",
-          },
-          {
-            name: "Vondelkerk",
-            kind: "sacred",
-            neighborhood: "Oud-Zuid",
-            coordinates: {
-              lat: 52.3582,
-              lng: 4.873,
+              lat: 52.3727,
+              lng: 4.8856,
             },
             sensory: {
               energy: "reflective",
               acoustic: "silent",
               crowd: "empty",
-              texture: "Tall brick walls and a quiet street at the park's edge.",
+              texture: "A quiet quay, bare trees, water and not much else.",
             },
             light: {
               exposure: "open",
               orientation: "none",
               bestWindow: "afternoon",
-              note: "The sun sets behind the park trees and lights the brick tower in the late afternoon.",
+              note: "The sky is open over the canal and the colour in it changes slowly through the afternoon.",
             },
             summary:
-              "A brick church at the park's edge, best seen from outside in the afternoon light, with a quiet street around it.",
-            aesthetic: ["brick", "tower"],
+              "The next canal over is quieter on a Sunday, a long flat walk with almost no one on it.",
+            aesthetic: ["canal houses", "bare trees"],
             reason:
-              "A corner of the same park area, trading the paths and pond for a quiet street beside a church.",
+              "The same canal-side walk one street over, with fewer people and less to look at.",
+          },
+          {
+            name: "Reguliersgracht and Thorbeckeplein",
+            kind: "walk",
+            neighborhood: "Grachtengordel",
+            coordinates: {
+              lat: 52.3667,
+              lng: 4.8975,
+            },
+            sensory: {
+              energy: "lively",
+              acoustic: "chatter",
+              crowd: "busy",
+              texture:
+                "Bridges lit early, bar terraces with heaters, people out for the afternoon.",
+            },
+            light: {
+              exposure: "open",
+              orientation: "none",
+              bestWindow: "sunset",
+              note: "The seven bridges line up along the water, so the low light runs down the canal in the late afternoon.",
+            },
+            summary:
+              "A canal with a row of bridges and a busy square beside it, more people about and more lit windows.",
+            aesthetic: ["canal bridges", "brick"],
+            reason:
+              "Another canal walk at the same hour, with more people and more activity along it.",
           },
         ],
       },
@@ -513,56 +518,55 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 5,
         options: [
           {
-            name: "Pancakes on Sarphatistraat",
+            name: "Pea soup on Prinsengracht",
             kind: "food",
-            neighborhood: "De Pijp",
+            neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.3569,
-              lng: 4.905,
+              lat: 52.3745,
+              lng: 4.8838,
             },
             sensory: {
               energy: "calm",
-              acoustic: "murmur",
+              acoustic: "hushed",
               crowd: "sparse",
-              texture: "Plates, low conversation, a quiet street outside.",
+              texture: "Quiet room, candles, spoons on bowls.",
             },
             light: {
               exposure: "interior",
               orientation: "none",
               bestWindow: "after-dark",
-              note: "Warm lamps inside and street lights outside, so the room looks the same from dusk onward.",
+              note: "Warm lamplight only, the same through the evening.",
             },
             summary:
-              "A quieter street of pancake and soup kitchens that serve families early, with fewer crowds than the market street.",
-            aesthetic: ["warm wood", "brick"],
-            reason:
-              "The same early family dinner in the same neighbourhood, trading the Albert Cuypstraat crowd for a calmer street.",
+              "A quieter early dinner of pea soup and bread along the canal, lighter than a full plate of stamppot.",
+            aesthetic: ["candlelight", "timber"],
+            reason: "The same Dutch winter food at the same hour, lighter and in a calmer room.",
           },
           {
-            name: "Bars along Ceintuurbaan",
-            kind: "bar",
-            neighborhood: "De Pijp",
+            name: "Pancakes on Leidsestraat",
+            kind: "food",
+            neighborhood: "Centrum",
             coordinates: {
-              lat: 52.355,
-              lng: 4.892,
+              lat: 52.3665,
+              lng: 4.8875,
             },
             sensory: {
-              energy: "social",
-              acoustic: "loud",
+              energy: "lively",
+              acoustic: "chatter",
               crowd: "busy",
-              texture: "Glasses, laughter, doors opening onto the street.",
+              texture: "Big tables, noisy children, trams passing outside.",
             },
             light: {
               exposure: "interior",
               orientation: "none",
               bestWindow: "after-dark",
-              note: "Lit windows and street lamps give the street a warm glow in the evening.",
+              note: "Bright indoor light all evening, the same at every table.",
             },
             summary:
-              "A busy stretch of Pijp bars where Sunday evening starts early, serving beer, jenever and bitterballen.",
-            aesthetic: ["dark wood", "brick"],
+              "A louder street where families eat pancakes early, with more noise and a quick table turn.",
+            aesthetic: ["bright interiors", "timber"],
             reason:
-              "The same neighbourhood and hour, trading the sit-down dinner for a louder stretch of bars and bitterballen.",
+              "An early family dinner a short walk away, with sweet and savoury pancakes in a busier room.",
           },
         ],
       },
@@ -570,56 +574,54 @@ export const AMSTERDAM_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 6,
         options: [
           {
-            name: "Hot chocolate on Sarphatipark",
-            kind: "coffee",
-            neighborhood: "De Pijp",
+            name: "Prinsengracht quay near Westerkerk",
+            kind: "walk",
+            neighborhood: "Jordaan",
             coordinates: {
-              lat: 52.354,
-              lng: 4.8975,
+              lat: 52.3752,
+              lng: 4.8838,
             },
             sensory: {
               energy: "reflective",
-              acoustic: "hushed",
+              acoustic: "silent",
               crowd: "empty",
-              texture: "Steam from cups, soft voices, a quiet corner by the park.",
-            },
-            light: {
-              exposure: "interior",
-              orientation: "none",
-              bestWindow: "after-dark",
-              note: "Lamplight inside and the dark park outside the window.",
-            },
-            summary:
-              "A few warm rooms on the park's edge serve hot chocolate and tea to people finishing their Sunday.",
-            aesthetic: ["warm wood", "lamplight"],
-            reason:
-              "The same quiet end to the day beside the park, trading the walk outdoors for a warm seat indoors.",
-          },
-          {
-            name: "Ceintuurbaan",
-            kind: "walk",
-            neighborhood: "De Pijp",
-            coordinates: {
-              lat: 52.3552,
-              lng: 4.8905,
-            },
-            sensory: {
-              energy: "lively",
-              acoustic: "chatter",
-              crowd: "busy",
-              texture: "Trams, lit windows, evening crowds on the pavement.",
+              texture: "Dark water, lit bridges, nothing but the bell.",
             },
             light: {
               exposure: "open",
               orientation: "none",
               bestWindow: "after-dark",
-              note: "Shop windows and tram lights keep the street bright after dark.",
+              note: "Lit bridges and house fronts are doubled in the dark water.",
             },
             summary:
-              "A wide, lit avenue where the evening crowd heads home or out, a short walk from the park.",
-            aesthetic: ["brick", "glass"],
-            reason:
-              "The same neighbourhood and hour, trading the park's hush for a lit avenue with trams and people.",
+              "A shorter and quieter stretch of the same canal, ending the day with almost no one around.",
+            aesthetic: ["lit bridges", "brick"],
+            reason: "The same lit canal, a shorter stretch with fewer people.",
+          },
+          {
+            name: "Leidseplein",
+            kind: "walk",
+            neighborhood: "Centrum",
+            coordinates: {
+              lat: 52.3644,
+              lng: 4.8826,
+            },
+            sensory: {
+              energy: "social",
+              acoustic: "loud",
+              crowd: "packed",
+              texture: "Trams, street performers, crowds under lit signs.",
+            },
+            light: {
+              exposure: "open",
+              orientation: "none",
+              bestWindow: "after-dark",
+              note: "Signs and shop windows light the square from every side after dark.",
+            },
+            summary:
+              "The busiest square nearby, lit all evening, for a family who want a last look at the crowd before bed.",
+            aesthetic: ["neon signs", "cobbles"],
+            reason: "A short walk from the canal, trading its quiet for crowds and light.",
           },
         ],
       },

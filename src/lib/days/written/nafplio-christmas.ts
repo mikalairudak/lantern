@@ -3,9 +3,10 @@ import { NAFPLIO_START_REQUEST } from "./quick-starts";
 
 /**
  * Nafplio's Christmas season, as claude-sonnet-5-5 wrote it on 2026-12-11 under day-v11 with the
- * christmas rule (`EVAL_DAY_RULE`), for the start that offers it, from 19 December to 6 January
- * (generation e414c399-9548-4cb7-85c1-5ac5336acede). Kept as written, so the start opens a day the
- * product really wrote, slips and all; the normalizer repairs what it repairs for any live day.
+ * christmas-closures rule (`EVAL_DAY_RULE`), for the start that offers it, from 19 December to 6
+ * January (generation 962e7e12-88ab-46d3-8667-8453ab5238c8). Kept as written, so the start opens a
+ * day the product really wrote, slips and all; the normalizer repairs what it repairs for any live
+ * day.
  */
 export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
   request: { ...NAFPLIO_START_REQUEST, date: "2026-12-19" },
@@ -15,185 +16,184 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
       start: null,
       dinner: "early",
       end: "evening",
-      company: "partner",
+      company: "alone",
     },
-    dek: "A slow Nafplio day that starts with coffee under the Syntagma plane trees, climbs the Palamidi steps while the bay is clear, then drops to the harbour promenade and a quiet church before an early fish dinner in the old town.",
+    dek: "A slow, quiet day in Nafplio's old town: coffee on Syntagma Square mid-morning, the Arvanitia promenade around the rock, the old churches and lanes in the afternoon, an early plate of Greek meze near the port, and a last look at the water before home by eight.",
     stops: [
       {
         startTime: "10:00",
-        durationMinutes: 50,
+        durationMinutes: 60,
         place: {
           name: "Coffee on Syntagma Square",
           kind: "coffee",
-          neighborhood: "Old Town",
+          neighborhood: "Palio Nafplio",
           coordinates: {
-            lat: 37.5679,
-            lng: 22.8043,
+            lat: 37.5673,
+            lng: 22.8055,
           },
           sensory: {
             energy: "calm",
             acoustic: "murmur",
             crowd: "sparse",
-            texture: "Chairs scraping on stone, a spoon in a cup, pigeons crossing the paving.",
+            texture:
+              "Paving stones, a few chairs scraping, pigeons crossing the square, slow talk.",
           },
           light: {
             exposure: "open",
             orientation: "none",
             bestWindow: "morning",
-            note: "The square is open to the sky, so mid-morning sun reaches the tables and warms the stone within the hour.",
+            note: "The square is open to the sky, so the sun reaches the tables early and the facades along the sides stay in soft shade a little longer.",
           },
           summary:
-            "Mid-morning is when the square's cafés fill slowly with locals, and a Greek coffee or a frappé comes with no hurry to leave.",
-          aesthetic: ["neoclassical facades", "pale stone paving"],
+            "A Greek coffee or a freddo and something sweet, taken slowly at a square table. At ten the square is still quiet, before the weekend walkers arrive.",
+          aesthetic: ["neoclassical facades", "worn marble", "painted shutters"],
         },
         dependsOn: ["start"],
       },
       {
-        startTime: "11:00",
-        durationMinutes: 120,
-        place: {
-          name: "Palamidi Fortress",
-          kind: "architecture",
-          neighborhood: "Palamidi",
-          coordinates: {
-            lat: 37.5648,
-            lng: 22.8101,
-          },
-          sensory: {
-            energy: "reflective",
-            acoustic: "hushed",
-            crowd: "sparse",
-            texture: "Wind along the ramparts, boots on worn stone, gulls far below.",
-          },
-          light: {
-            exposure: "open",
-            orientation: "none",
-            bestWindow: "midday",
-            note: "The walls stand high above the bay with nothing to shade them, so at midday the whole gulf is lit and the view is clearest.",
-          },
-          summary:
-            "The fortress is open every day and the climb up the steps is quietest before the afternoon. Wear shoes with grip, since the stone is slick after rain.",
-          aesthetic: ["weathered limestone", "stone ramparts"],
-        },
-        dependsOn: ["travel"],
-      },
-      {
-        startTime: "13:30",
+        startTime: "11:15",
         durationMinutes: 90,
-        place: {
-          name: "Souvlaki on Staikopoulou",
-          kind: "food",
-          neighborhood: "Old Town",
-          coordinates: {
-            lat: 37.5671,
-            lng: 22.8059,
-          },
-          sensory: {
-            energy: "balanced",
-            acoustic: "murmur",
-            crowd: "steady",
-            texture:
-              "Grill smoke, paper wrappers, low talk from the tables spilling onto the lane.",
-          },
-          light: {
-            exposure: "covered",
-            orientation: "none",
-            bestWindow: "none",
-            note: "The narrow lane is shaded by balconies, so the light stays soft and even through the afternoon.",
-          },
-          summary:
-            "Early afternoon is lunchtime in the old town, and this lane serves grilled pork and chicken wrapped in pita or plated with fries.",
-          aesthetic: ["painted shutters", "worn cobbles"],
-        },
-        dependsOn: ["travel"],
-      },
-      {
-        startTime: "15:30",
-        durationMinutes: 60,
-        place: {
-          name: "Church of Agios Spyridon",
-          kind: "sacred",
-          neighborhood: "Old Town",
-          coordinates: {
-            lat: 37.5666,
-            lng: 22.8048,
-          },
-          sensory: {
-            energy: "reflective",
-            acoustic: "hushed",
-            crowd: "empty",
-            texture: "Candle wax, a door that creaks, steps echoing on the stone floor.",
-          },
-          light: {
-            exposure: "interior",
-            orientation: "none",
-            bestWindow: "none",
-            note: "Light comes through a few small windows and candles, so the room looks the same at any hour of the afternoon.",
-          },
-          summary:
-            "A small church just off Syntagma that is usually open in the afternoon and stays quiet, a pause between the climb and the harbour.",
-          aesthetic: ["dark timber", "candle-lit icons"],
-        },
-        dependsOn: [],
-      },
-      {
-        startTime: "16:45",
-        durationMinutes: 75,
         place: {
           name: "Arvanitia Promenade",
           kind: "walk",
           neighborhood: "Arvanitia",
           coordinates: {
-            lat: 37.5612,
-            lng: 22.8091,
+            lat: 37.5648,
+            lng: 22.8072,
           },
           sensory: {
-            energy: "calm",
+            energy: "reflective",
             acoustic: "hushed",
             crowd: "sparse",
-            texture: "Waves on rock, a few walkers, pine needles underfoot.",
+            texture: "Waves against the rocks, gravel and stone underfoot, the odd walker passing.",
           },
           light: {
             exposure: "open",
             orientation: "s",
-            bestWindow: "afternoon",
-            note: "The path hugs the headland under the fortress, so late afternoon sun slants low across the water and turns the rock gold.",
+            bestWindow: "midday",
+            note: "The path runs along the foot of the rock facing the bay, so late morning the sun sits on the water and the cliff on your side stays in shade.",
           },
           summary:
-            "The path around the base of the Palamidi rock runs along the sea, flat and easy, and the low afternoon sun lights the water on your left.",
-          aesthetic: ["pine and rock", "sea-polished stone"],
+            "A path at the foot of the rock with the sea on one side and the cliff on the other, mostly flat. It is the quietest stretch of walking in town, and the late-morning sun on the bay makes it the best hour for it.",
+          aesthetic: ["limestone cliff", "sea stone", "pine"],
         },
         dependsOn: ["travel"],
       },
       {
-        startTime: "18:15",
+        startTime: "13:30",
         durationMinutes: 75,
         place: {
-          name: "Seafood by the Old Harbour",
+          name: "Meze along Staikopoulou",
           kind: "food",
-          neighborhood: "Old Harbour",
+          neighborhood: "Palio Nafplio",
           coordinates: {
-            lat: 37.5683,
+            lat: 37.5668,
             lng: 22.8037,
           },
           sensory: {
             energy: "balanced",
             acoustic: "murmur",
             crowd: "steady",
-            texture:
-              "Cutlery on plates, harbour water slapping the quay, warm talk from indoor tables.",
+            texture: "Cutlery and low talk, a street lined with tables, pavement dry underfoot.",
           },
           light: {
             exposure: "covered",
-            orientation: "n",
-            bestWindow: "after-dark",
-            note: "The quay faces the bay, so as the sky darkens the harbour lamps and the lit rock above take over from daylight.",
+            orientation: "none",
+            bestWindow: "midday",
+            note: "Awnings and narrow facades keep most of the street in shade at lunchtime, with a strip of sun in the middle.",
           },
           summary:
-            "The harbour is where Nafplio eats grilled fish, fried calamari and horta with lemon, and an early table here means a quiet room.",
-          aesthetic: ["stone quay", "painted fishing boats"],
+            "Lunch here is small plates: tzatziki, grilled octopus, fried cheese, greens with lemon, shared from the middle of the table. Lunch runs from about one, the afternoon lull comes after, which suits a solo table.",
+          aesthetic: ["painted shutters", "stone paving", "bougainvillea"],
         },
-        dependsOn: ["dinner", "end"],
+        dependsOn: ["company"],
+      },
+      {
+        startTime: "15:15",
+        durationMinutes: 75,
+        place: {
+          name: "Agios Spyridon Church",
+          kind: "sacred",
+          neighborhood: "Palio Nafplio",
+          coordinates: {
+            lat: 37.5679,
+            lng: 22.8051,
+          },
+          sensory: {
+            energy: "reflective",
+            acoustic: "hushed",
+            crowd: "sparse",
+            texture: "Candle smoke, the shuffle of a few visitors, wooden floor, almost no talk.",
+          },
+          light: {
+            exposure: "interior",
+            orientation: "none",
+            bestWindow: "afternoon",
+            note: "Light comes in through a few windows and candles, so the inside looks much the same through the afternoon.",
+          },
+          summary:
+            "A small church just off the old town's main square. It is quiet in the middle of the afternoon, between lunch and the evening stroll, and the hour does not change the interior much.",
+          aesthetic: ["white stone", "gilded icons", "candle soot"],
+        },
+        dependsOn: [],
+      },
+      {
+        startTime: "16:45",
+        durationMinutes: 60,
+        place: {
+          name: "Waterfront Promenade by the Port",
+          kind: "walk",
+          neighborhood: "Limani",
+          coordinates: {
+            lat: 37.5651,
+            lng: 22.8023,
+          },
+          sensory: {
+            energy: "calm",
+            acoustic: "hushed",
+            crowd: "sparse",
+            texture: "Rope and hull sounds from moored boats, wind on the water, the odd gull.",
+          },
+          light: {
+            exposure: "open",
+            orientation: "w",
+            bestWindow: "sunset",
+            note: "The harbour opens to the west, so the low sun lies across the water and the fortress on the island catches it last.",
+          },
+          summary:
+            "A flat stretch along the harbour with the Bourtzi island castle in view. In the last light of the afternoon the water goes still and the walk is at its calmest.",
+          aesthetic: ["harbour stone", "painted boats", "iron railings"],
+        },
+        dependsOn: ["travel", "end"],
+      },
+      {
+        startTime: "18:00",
+        durationMinutes: 90,
+        place: {
+          name: "Grilled Fish by the Port",
+          kind: "food",
+          neighborhood: "Limani",
+          coordinates: {
+            lat: 37.5656,
+            lng: 22.8029,
+          },
+          sensory: {
+            energy: "balanced",
+            acoustic: "murmur",
+            crowd: "steady",
+            texture: "Plates set down, the harbour on one side, quiet talk, heat lamps humming.",
+          },
+          light: {
+            exposure: "covered",
+            orientation: "w",
+            bestWindow: "after-dark",
+            note: "After dark the street runs on lamplight and the lit fortress across the water, so the evening here is warmer than the afternoon.",
+          },
+          summary:
+            "An early dinner of grilled sea bream or sardines, bread and a salad, eaten while the harbour is still calm. Eating at six keeps the day within an evening finish.",
+          aesthetic: ["stone quay", "string lights", "whitewash"],
+        },
+        dependsOn: ["dinner", "end", "company"],
       },
     ],
     alternatives: [
@@ -201,55 +201,54 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 0,
         options: [
           {
-            name: "Coffee on Plapouta",
+            name: "Tea and Coffee on Vasileos Konstantinou",
             kind: "coffee",
-            neighborhood: "Old Town",
+            neighborhood: "Palio Nafplio",
             coordinates: {
               lat: 37.5668,
-              lng: 22.803,
+              lng: 22.8042,
             },
             sensory: {
               energy: "reflective",
               acoustic: "hushed",
               crowd: "empty",
-              texture: "A cat on a step, a shutter opening, little else.",
+              texture: "A narrow stone street, a spoon in a glass, almost no traffic.",
             },
             light: {
-              exposure: "dappled",
+              exposure: "covered",
               orientation: "none",
               bestWindow: "morning",
-              note: "The stepped lane lets in thin morning sun between the houses, so the light changes with each flight of steps.",
+              note: "The street is narrow and shaded, so the light stays soft all morning.",
             },
-            summary:
-              "A few quiet cafés line the steps above the old town, where coffee comes in small cups and the lane stays still.",
-            aesthetic: ["stone steps", "whitewashed walls"],
+            summary: "Coffee and a pastry from a side street with few passers-by.",
+            aesthetic: ["stone paving", "painted shutters"],
             reason:
-              "The same morning coffee in the old town, traded from the open square for a quiet stepped lane.",
+              "Keeps the coffee and the old-town setting, trades the open square for a quieter narrow street.",
           },
           {
-            name: "Coffee on Vasileos Konstantinou",
+            name: "Coffee and Sweets on Amalias",
             kind: "coffee",
-            neighborhood: "Old Town",
+            neighborhood: "Palio Nafplio",
             coordinates: {
-              lat: 37.5687,
-              lng: 22.8056,
+              lat: 37.5679,
+              lng: 22.8036,
             },
             sensory: {
-              energy: "lively",
+              energy: "balanced",
               acoustic: "chatter",
               crowd: "busy",
-              texture: "Espresso machines hissing, scooters passing, people calling across tables.",
+              texture: "Chairs pulled out, saucers, a steady line of walkers.",
             },
             light: {
               exposure: "open",
-              orientation: "n",
+              orientation: "none",
               bestWindow: "morning",
-              note: "The wide street is open to the sky, so sun falls on the tables from mid-morning.",
+              note: "A wider street lets the sun in earlier, and the tables fill as it warms.",
             },
-            summary:
-              "The main street's cafés are busy by mid-morning with locals meeting for coffee and pastries.",
-            aesthetic: ["neoclassical facades", "pale stone"],
-            reason: "The same coffee hour, traded the quiet square for the busiest street in town.",
+            summary: "Coffee and something sweet on the street where the weekend crowd walks.",
+            aesthetic: ["neoclassical facades", "marble steps"],
+            reason:
+              "Keeps the coffee and the morning, trades the quiet for a street that is livelier.",
           },
         ],
       },
@@ -257,56 +256,54 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 1,
         options: [
           {
-            name: "Akronafplia",
+            name: "Pefkakia Pine Path",
             kind: "walk",
-            neighborhood: "Akronafplia",
+            neighborhood: "Arvanitia",
             coordinates: {
-              lat: 37.5661,
-              lng: 22.803,
+              lat: 37.5641,
+              lng: 22.8089,
             },
             sensory: {
               energy: "reflective",
               acoustic: "silent",
               crowd: "empty",
-              texture: "Wind on old walls, gravel, almost no one.",
+              texture: "Pine needles, wind in the branches, no voices.",
             },
             light: {
-              exposure: "open",
-              orientation: "e",
+              exposure: "dappled",
+              orientation: "none",
               bestWindow: "morning",
-              note: "The ridge is open on three sides, so morning sun reaches the walls early and stays on the path.",
+              note: "Pines filter the light, so it moves through the path in patches through the morning.",
             },
-            summary:
-              "The old fortified hill above the town has a short path along its walls and a quieter view over the harbour.",
-            aesthetic: ["old walls", "gravel paths"],
+            summary: "A shaded footpath above the water, nearly empty at this hour.",
+            aesthetic: ["pine", "gravel", "limestone"],
             reason:
-              "The same hilltop view of the bay, traded the long stair climb for a short flat path.",
+              "Keeps the walk and the sea at your side, trades the open promenade for a quieter, shaded path.",
           },
           {
-            name: "Bourtzi Boat Trip from the Harbour",
-            kind: "walk",
-            neighborhood: "Old Harbour",
+            name: "Arvanitia Beach Cafe Strip",
+            kind: "coffee",
+            neighborhood: "Arvanitia",
             coordinates: {
-              lat: 37.5679,
-              lng: 22.8025,
+              lat: 37.5645,
+              lng: 22.8065,
             },
             sensory: {
-              energy: "calm",
+              energy: "balanced",
               acoustic: "murmur",
-              crowd: "sparse",
-              texture: "Engine hum, wind on the water, a few passengers.",
+              crowd: "steady",
+              texture: "Cups on tables, quiet talk, waves under it.",
             },
             light: {
               exposure: "open",
-              orientation: "none",
+              orientation: "s",
               bestWindow: "midday",
-              note: "Out on the water there is no shade, so midday light is clear and sharp on the sea.",
+              note: "The south-facing front takes the midday sun straight off the water.",
             },
-            summary:
-              "Small boats cross to the island castle in the bay, and the ride gives the old town its best view from the water.",
-            aesthetic: ["sea and stone", "small boats"],
+            summary: "A stretch of seaside tables where walkers stop for a coffee in the sun.",
+            aesthetic: ["sea stone", "metal chairs"],
             reason:
-              "The same view of the old town and bay, traded the steep climb for a short boat ride at the harbour.",
+              "Keeps the sea and the hour, trades the quiet path for a seat among other walkers.",
           },
         ],
       },
@@ -314,54 +311,54 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 2,
         options: [
           {
-            name: "Meze on Papanikolaou",
+            name: "Souvlaki on Papanikolaou",
             kind: "food",
-            neighborhood: "Old Town",
+            neighborhood: "Palio Nafplio",
             coordinates: {
-              lat: 37.5665,
-              lng: 22.8055,
+              lat: 37.5672,
+              lng: 22.8029,
             },
             sensory: {
               energy: "calm",
               acoustic: "hushed",
               crowd: "sparse",
-              texture: "Low talk, a kettle, plates set down gently.",
+              texture: "A grill ticking, paper wrappers, a bench by the wall.",
             },
             light: {
               exposure: "covered",
               orientation: "none",
-              bestWindow: "none",
-              note: "Narrow and shaded, so the light stays soft until late afternoon.",
+              bestWindow: "midday",
+              note: "A narrow side street, in shade at midday.",
             },
-            summary:
-              "Quiet tavernas on this lane serve small plates of cheese pie, grilled halloumi and tzatziki through the afternoon.",
-            aesthetic: ["stone walls", "wooden chairs"],
-            reason: "The same old-town lunch, traded the grill counters for slower shared plates.",
+            summary: "Pork or chicken souvlaki in pita, eaten quickly from a side street.",
+            aesthetic: ["whitewash", "stone paving"],
+            reason:
+              "Keeps the meal and the old town, trades the long table for a quicker, quieter bite.",
           },
           {
-            name: "Gyros on Amalias",
+            name: "Taverna Tables on Bouboulinas",
             kind: "food",
-            neighborhood: "Old Town",
+            neighborhood: "Limani",
             coordinates: {
-              lat: 37.5675,
-              lng: 22.8072,
+              lat: 37.5645,
+              lng: 22.8041,
             },
             sensory: {
               energy: "lively",
               acoustic: "chatter",
               crowd: "busy",
-              texture: "Traffic, shouted orders, paper bags.",
+              texture: "Many voices, plates passing, a long street of tables by the water.",
             },
             light: {
               exposure: "open",
-              orientation: "n",
+              orientation: "s",
               bestWindow: "midday",
-              note: "The street is open to the sky, so midday sun lands directly on the pavement.",
+              note: "The waterside tables get the midday sun from the south.",
             },
-            summary:
-              "The main avenue's gyros shops are busy at lunchtime with locals and day-trippers eating standing up.",
-            aesthetic: ["street signs", "painted tiles"],
-            reason: "The same quick grilled lunch, traded the quiet lane for the busy avenue.",
+            summary: "A seafront run of tavernas serving fish and meze to a full street.",
+            aesthetic: ["sea stone", "painted chairs"],
+            reason:
+              "Keeps the long lunch, trades the quiet old-town street for a seafront with more people.",
           },
         ],
       },
@@ -369,56 +366,54 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 3,
         options: [
           {
-            name: "Church of Agios Nikolaos",
+            name: "Panagia Church",
             kind: "sacred",
-            neighborhood: "Old Harbour",
+            neighborhood: "Palio Nafplio",
             coordinates: {
-              lat: 37.5688,
-              lng: 22.8035,
+              lat: 37.5686,
+              lng: 22.8047,
             },
             sensory: {
               energy: "reflective",
               acoustic: "silent",
               crowd: "empty",
-              texture: "Stone floor, sea air from the door, one candle.",
+              texture: "A few candles, stone floor, a creaking door.",
             },
             light: {
               exposure: "interior",
               orientation: "none",
               bestWindow: "none",
-              note: "The light comes from a few small windows, so the room barely changes through the afternoon.",
+              note: "The inside holds steady dim light all afternoon.",
             },
-            summary:
-              "A small harbour church, quieter than the town's larger ones, where a short visit fits easily between meals.",
-            aesthetic: ["plain stone", "wooden pews"],
+            summary: "A small side church, usually empty in the afternoon.",
+            aesthetic: ["white stone", "gilded icons"],
             reason:
-              "The same quiet afternoon stop, traded the old-town lane for a church at the water.",
+              "Keeps the quiet church interior, trades the better-known one for a smaller, emptier one.",
           },
           {
-            name: "Philhellenes Square",
-            kind: "walk",
-            neighborhood: "Old Town",
+            name: "Plapouta Steps",
+            kind: "viewpoint",
+            neighborhood: "Palio Nafplio",
             coordinates: {
-              lat: 37.5674,
-              lng: 22.8044,
+              lat: 37.5668,
+              lng: 22.8064,
             },
             sensory: {
               energy: "balanced",
               acoustic: "murmur",
               crowd: "steady",
-              texture: "Footsteps on paving, soft talk, a bench in the sun.",
+              texture: "Stone steps, walkers' footsteps, wind off the bay.",
             },
             light: {
               exposure: "open",
-              orientation: "none",
+              orientation: "s",
               bestWindow: "afternoon",
-              note: "The square is open to the sky, so afternoon sun reaches the paving and the benches stay warm.",
+              note: "The steps face the bay, so the afternoon sun sits on the water in front.",
             },
-            summary:
-              "A broad paved square beside Syntagma where locals stroll and sit in the afternoon, with more life than a church.",
-            aesthetic: ["pale stone paving", "neoclassical facades"],
+            summary: "Steps up the hill with the town and bay opening behind you.",
+            aesthetic: ["limestone", "iron railings"],
             reason:
-              "The same slow afternoon, traded the silent church for a square with people in it.",
+              "Keeps the afternoon and the old town, trades the dim church for open air and a view.",
           },
         ],
       },
@@ -426,56 +421,55 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 4,
         options: [
           {
-            name: "Plateia Kapodistriou Garden",
-            kind: "garden",
-            neighborhood: "Old Town",
+            name: "Karathona Beach Path",
+            kind: "walk",
+            neighborhood: "Karathona",
             coordinates: {
-              lat: 37.569,
-              lng: 22.8051,
+              lat: 37.5588,
+              lng: 22.8063,
             },
             sensory: {
               energy: "reflective",
               acoustic: "silent",
               crowd: "empty",
-              texture: "Bare branches, gravel, a bench with no one on it.",
-            },
-            light: {
-              exposure: "dappled",
-              orientation: "none",
-              bestWindow: "afternoon",
-              note: "Tree cover filters the afternoon sun into patches on the paths.",
-            },
-            summary:
-              "A small green square with benches, quieter than the sea path and only a few minutes from the old town.",
-            aesthetic: ["bare trees", "gravel paths"],
-            reason:
-              "The same slow walk in afternoon light, traded the sea for shaded gravel paths.",
-          },
-          {
-            name: "Coffee on Bouboulinas Promenade",
-            kind: "coffee",
-            neighborhood: "Old Harbour",
-            coordinates: {
-              lat: 37.5686,
-              lng: 22.8018,
-            },
-            sensory: {
-              energy: "lively",
-              acoustic: "chatter",
-              crowd: "busy",
-              texture: "Chatter, cups on saucers, strollers passing.",
+              texture: "Waves on shingle, wind, an empty path.",
             },
             light: {
               exposure: "open",
               orientation: "s",
               bestWindow: "afternoon",
-              note: "The seafront is open to the sun, so tables get direct light through late afternoon.",
+              note: "The beach faces south over open water, so the low winter sun lies long across it.",
+            },
+            summary: "A quiet seaside path away from the harbour, almost empty late in the day.",
+            aesthetic: ["shingle", "sea grass"],
+            reason:
+              "Keeps the water and the late light, trades the harbour's boats for a calmer, emptier beach.",
+          },
+          {
+            name: "Cafe Tables on Plateia Trion Navarchon",
+            kind: "coffee",
+            neighborhood: "Limani",
+            coordinates: {
+              lat: 37.5655,
+              lng: 22.8017,
+            },
+            sensory: {
+              energy: "lively",
+              acoustic: "chatter",
+              crowd: "busy",
+              texture: "A square full of tables, glasses, people greeting each other.",
+            },
+            light: {
+              exposure: "open",
+              orientation: "w",
+              bestWindow: "sunset",
+              note: "The square opens west, so the evening sun lands on the tables.",
             },
             summary:
-              "The seafront promenade fills with strollers and cafés in the late afternoon, with hot chocolate and Greek sweets on the tables.",
-            aesthetic: ["sea wall", "painted boats"],
+              "A harbour-side square where people sit over coffee or a drink as the light drops.",
+            aesthetic: ["stone paving", "painted facades"],
             reason:
-              "The same sea at the same hour, traded the quiet path for the busiest stretch of the promenade.",
+              "Keeps the harbour and the hour, trades the quiet walk for a seat among the evening crowd.",
           },
         ],
       },
@@ -483,56 +477,53 @@ export const NAFPLIO_CHRISTMAS_DAY: WrittenDay = {
         stopIndex: 5,
         options: [
           {
-            name: "Mezedes on Kotsonopoulou",
+            name: "Meze on Vasilissis Olgas",
             kind: "food",
-            neighborhood: "Old Town",
+            neighborhood: "Palio Nafplio",
             coordinates: {
-              lat: 37.5672,
-              lng: 22.8042,
+              lat: 37.566,
+              lng: 22.8038,
             },
             sensory: {
               energy: "calm",
               acoustic: "hushed",
               crowd: "sparse",
-              texture: "Low lamps, quiet talk, a fork on a plate.",
-            },
-            light: {
-              exposure: "interior",
-              orientation: "none",
-              bestWindow: "after-dark",
-              note: "Lamp light fills the small rooms, so the evening feels the same from first seating to last.",
-            },
-            summary:
-              "A quiet lane of small tavernas serves mezedes of fried zucchini, grilled sausage and local cheese in the early evening.",
-            aesthetic: ["stone walls", "lamp light"],
-            reason:
-              "The same early old-town dinner, traded the harbour fish for small plates in a quieter room.",
-          },
-          {
-            name: "Bars on Staikopoulou",
-            kind: "bar",
-            neighborhood: "Old Town",
-            coordinates: {
-              lat: 37.567,
-              lng: 22.806,
-            },
-            sensory: {
-              energy: "lively",
-              acoustic: "chatter",
-              crowd: "busy",
-              texture: "Music, glasses clinking, voices carrying down the lane.",
+              texture: "A small street, cutlery, low voices, lamps.",
             },
             light: {
               exposure: "covered",
               orientation: "none",
               bestWindow: "after-dark",
-              note: "Strings of lights over the lane do most of the work once the sky is dark.",
+              note: "Lamplight takes over from the day on a street this narrow.",
             },
-            summary:
-              "By early evening the bars on this lane start to fill, with beer and ouzo on small tables outside.",
-            aesthetic: ["string lights", "painted shutters"],
+            summary: "Small plates on a side street with few tables.",
+            aesthetic: ["stone paving", "string lights"],
             reason:
-              "The same old-town evening, traded the seated meal for drinks on a livelier lane.",
+              "Keeps the early dinner and the town, trades the harbour for a quieter side street.",
+          },
+          {
+            name: "Taverna Tables on Bouboulinas",
+            kind: "food",
+            neighborhood: "Limani",
+            coordinates: {
+              lat: 37.5645,
+              lng: 22.8041,
+            },
+            sensory: {
+              energy: "lively",
+              acoustic: "chatter",
+              crowd: "busy",
+              texture: "Many voices, plates passing, a long street of tables by the water.",
+            },
+            light: {
+              exposure: "open",
+              orientation: "s",
+              bestWindow: "after-dark",
+              note: "After dark the street runs on lamplight and the lit waterfront.",
+            },
+            summary: "A seafront run of tavernas serving fish and meze at dinner.",
+            aesthetic: ["sea stone", "string lights"],
+            reason: "Keeps the harbour dinner, trades the calm table for a fuller, louder street.",
           },
         ],
       },
