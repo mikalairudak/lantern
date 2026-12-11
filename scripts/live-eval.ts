@@ -37,6 +37,8 @@
  *                       call alone; the visitor's day and its prompt stay as production sends them
  *   EVAL_DAY_RULE       undated: for a day the site keeps, a rule said last on the day's own call,
  *                       no month, season or clock time for the sun (src/eval/written-day-rule.ts);
+ *                       or christmas: for a city's Christmas season, a day of the holidays true on
+ *                       every date of its weekday from 19 December to 6 January;
  *                       the route and the live prompt never send it
  *   EVAL_OUT            where the runs and the report go (a new folder under eval-runs/ if unset,
  *                       which git ignores: the system's temp folder lost the rounds kept there)

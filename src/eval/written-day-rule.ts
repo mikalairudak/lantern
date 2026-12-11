@@ -11,7 +11,7 @@ import { withRuleAfterInstructions } from "./shadow-experiment";
  * visitor's day is read on its own date.
  */
 
-export const DAY_RULES = ["undated"] as const;
+export const DAY_RULES = ["undated", "christmas"] as const;
 export type DayRule = (typeof DAY_RULES)[number];
 
 /**
@@ -24,7 +24,24 @@ export const UNDATED_RULE = `This day is kept and shown again on the same weekda
 2. Never give a clock time for sunrise, sunset or dark, nor say when the light goes.
 Say what the light does at the place and the hour instead, as the voice asks.`;
 
-const RULES: Readonly<Record<DayRule, string>> = { undated: UNDATED_RULE };
+/**
+ * Words for a city's Christmas season (`docs/decisions.md`, "A city's written day has a Christmas
+ * season"): the day may be one of the holidays, but it is shown on every date of its weekday from
+ * 19 December to 6 January, Christmas Day, Boxing Day and New Year's Day among them for some
+ * weekdays, so no line names one date and no stop needs a place that closes on a holiday. The sun
+ * is still the page's to draw.
+ */
+export const CHRISTMAS_RULE = `This day is kept and shown again on the same weekday each week from 19 December to 6 January, and the page draws each date's sunrise, sunset and dark itself. It is a day of the Christmas holidays, and every line and every stop must stay true on each of those dates, Christmas Day, 26 December and New Year's Day among them:
+1. The day may be of the holidays: the city's lights and decorations, a winter walk, the food and drink the city keeps for this time of year. Name no single date, and never say it is Christmas Eve, Christmas Day or New Year's Eve.
+2. Choose places that open on public holidays as on any day: parks, streets, squares, viewpoints, churches, landmarks open every day, and cafés, bars and restaurants that stay open through the holidays. Never send a visitor to a shop, a museum or a place that closes on holidays.
+3. Name no market, show or event unless it runs on every one of those dates; when you are not sure, leave it out and say what the street itself offers.
+4. Never give a clock time for sunrise, sunset or dark, nor say when the light goes.
+Say what the light does at the place and the hour instead, as the voice asks.`;
+
+const RULES: Readonly<Record<DayRule, string>> = {
+  undated: UNDATED_RULE,
+  christmas: CHRISTMAS_RULE,
+};
 
 /** How a round says what it changed on the day's call, or null for a day as production sends it. */
 export function dayRuleLabel(rule: DayRule | null): string | null {

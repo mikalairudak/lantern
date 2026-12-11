@@ -54,6 +54,7 @@ Fifteen entries, in reading order, that cover the product's core ideas.
 - [2026-11-11 — Seven more cities have a written day at their own address](#2026-11-11--seven-more-cities-have-a-written-day-at-their-own-address)
 - [2026-11-14 — London has a written day, opened by the start screen's example](#2026-11-14--london-has-a-written-day-opened-by-the-start-screens-example)
 - [2026-11-14 — The events tell the day's menu opened, and the control each word was changed at](#2026-11-14--the-events-tell-the-days-menu-opened-and-the-control-each-word-was-changed-at)
+- [2026-12-11 — A city's written day has a Christmas season](#2026-12-11--a-citys-written-day-has-a-christmas-season)
 
 **The data contract and the normalizer**
 
@@ -1003,3 +1004,11 @@ Each plate is three grey images in `public/pictures/`: the scene, and two shapes
 **Why.** The line under a day being written, "Writing the day · 6 stops so far", is no status, and its going is how a sighted visitor sees the day is done; a screen reader had only `aria-busy`, which readers support unevenly, and heard nothing as the day could be used (WCAG 4.1.3). The counts stay out of any status, since a region is heard each time it is filled. Below the visitor's change, a swap made in the first 3 s is said, not let go under a higher line.
 
 **Cost.** A visitor who acts in the first 3 s hears the act and never that the day is written. A day whose last rows settle long after its stream ends says it that much later. Whether a given screen reader speaks the change depends on the reader and the browser, and has not been heard with one.
+
+## 2026-12-11 — A city's written day has a Christmas season
+
+**Decision.** Each written city has a Christmas season from 19 December to 6 January, a closed season between the day it had and that same day again from 7 January (`start-days.ts`). Its day is written for the first date of the city's weekday in that range, under the visitor's prompt plus the Christmas rule (`EVAL_DAY_RULE=christmas`, `src/eval/written-day-rule.ts`) in place of the undated one: the day may be of the holidays, the city's lights, a winter walk, what it eats and drinks at this time of year, but it is shown on every date of its weekday in the range, Christmas Day, 26 December or New Year's Day among them for some cities, so it names no single date, sends the visitor to no place that closes on a holiday, and names no market or event it cannot be sure runs on every one of those dates. The sun's times stay the page's to draw. Every other rule of a season holds: the start's words, weekday and first hour, and the place checks of the run that wrote it.
+
+**Why.** Over the holidays a day that never mentions them reads as written for no one in particular, and one written for an ordinary weekend sends a visitor to museums and shops that close on 25 and 26 December and 1 January. The season mechanism already brings a city's next day in on its first date with no build, so the holidays need only three weeks of days and the rule they were written under. A closed range keeps the holidays' words off January's pages: the day the city had comes back on 7 January.
+
+**Cost.** Holiday opening hours are what the model believes, not what each place has said; the rule steers it to places that rarely close, and the run's place checks find the places but not their hours, so a day can still name a bar that closes on Christmas Day. Fourteen days were written in one paid round, three candidates a city, and each pick was read before it shipped. A season shares its city's first hour, so a candidate that started at another hour could not be taken. From 7 January the cities show the days they had before, whose words were written for November.
